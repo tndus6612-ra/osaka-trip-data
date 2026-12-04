@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>오사카 여행 일정 & 비용 정산</title>
+<style>
+:root{--navy:#1F2A44;--navy-deep:#141C30;--red:#D9453B;--red-soft:#F9D9D5;--sand:#F7F3EC;--card:#fff;--ink:#25292F;--ink-soft:#6C7480;--line:#E6E0D4;--danger:#C4573F;--radius:14px;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",system-ui,sans-serif;background:var(--sand);color:var(--ink);min-height:100vh}
+.app{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+header{background:var(--navy);color:#fff;padding:22px 20px 18px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-30px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(217,69,59,.4),transparent 70%)}
+header h1{margin:0 0 4px;font-size:21px}
+header p{margin:0;font-size:13px;color:rgba(255,255,255,.72)}
+.gear{position:absolute;right:14px;top:14px;z-index:2;background:rgba(255,255,255,.14);border:none;color:#fff;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer}
+.mode-badge{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:700;background:rgba(255,255,255,.16);padding:3px 10px;border-radius:999px}
+.modal{display:none;position:fixed;inset:0;background:rgba(20,28,48,.55);z-index:200;align-items:center;justify-content:center;padding:16px}
+.modal-box{background:#fff;border-radius:16px;padding:18px;max-width:440px;width:100%;max-height:90vh;overflow:auto}
+.modal-box h3{margin:0 0 6px;color:var(--navy)}
+.modal-box .help{font-size:12px;color:var(--ink-soft);line-height:1.6;margin:0 0 12px}
+.banner{display:none;font-size:12.5px;line-height:1.5;padding:10px 16px}
+.banner.warn{background:#FDECEC;color:#8A2A2A}
+.banner.info{background:#EAF1FB;color:#24507F}
+nav.tabs{display:flex;background:var(--navy-deep);padding:6px;gap:6px}
+nav.tabs button{flex:1;border:none;background:transparent;color:rgba(255,255,255,.55);padding:11px 0;font-size:14.5px;font-weight:600;border-radius:10px;cursor:pointer}
+nav.tabs button.active{background:var(--card);color:var(--navy-deep)}
+main{flex:1;padding:16px 16px 40px}
+section.view{display:none}section.view.active{display:block}
+.day-pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px}
+.day-pills button{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--ink-soft);padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;line-height:1.3}
+.day-pills button .pill-date{display:block;font-size:10.5px;font-weight:500;opacity:.75}
+.day-pills button.active{background:var(--red);border-color:var(--red);color:#fff}
+.day-title{font-size:16px;font-weight:800;color:var(--navy);margin:0 0 8px}
+.day-note{font-size:12.5px;color:#8A4A2F;background:var(--red-soft);padding:8px 12px;border-radius:10px;margin-bottom:12px;line-height:1.5}
+.day-note:empty{display:none}
+.edit-toggle-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.edit-toggle-row button{border:1.5px solid var(--navy);background:var(--card);color:var(--navy);padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer}
+.edit-toggle-row button.on{background:var(--navy);color:#fff}
+.date-edit{display:none;align-items:center;gap:6px;font-size:12px;color:var(--ink-soft)}
+.date-edit input{width:auto;padding:6px 8px;font-size:13px}
+.stop{display:flex;gap:14px;padding:0 0 22px}
+.stop:last-child{padding-bottom:4px}
+.rail{display:flex;flex-direction:column;align-items:center;width:54px;flex-shrink:0}
+.time{font-size:12.5px;font-weight:700;color:var(--navy);padding-top:2px;text-align:center}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--red);margin:6px 0 4px;flex-shrink:0}
+.line{flex:1;width:2px;background:var(--line);min-height:10px}
+.stop:last-child .line{background:transparent}
+.content{background:var(--card);border-radius:var(--radius);padding:12px 14px;flex:1;min-width:0;box-shadow:0 1px 2px rgba(31,42,68,.06);border:1px solid var(--line);position:relative}
+.content .name{font-size:15px;font-weight:700;margin:0 0 2px;word-break:keep-all}
+.content.editing-actions .name{padding-right:98px}
+.content .blurb{font-size:13px;color:var(--ink-soft);margin:0;line-height:1.45}
+.map-link{display:inline-flex;margin-top:8px;font-size:12px;font-weight:600;color:var(--navy);text-decoration:none;background:var(--sand);padding:4px 9px;border-radius:999px}
+.badge{display:inline-block;margin-top:8px;margin-right:6px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px}
+.b-undecided{color:#A15A1F;background:#F7D9AE}
+.b-cand{color:#2B5F8A;background:#D9E8F5}
+.b-resv{color:#6B3FA0;background:#E9DEF5}
+.stop-actions{position:absolute;top:10px;right:10px;display:flex;gap:4px}
+.stop-actions button{border:none;background:var(--sand);color:var(--ink-soft);width:22px;height:22px;border-radius:6px;font-size:12px;cursor:pointer;padding:0}
+.stop-actions button.del{color:var(--danger)}
+.form-row{margin-bottom:10px}
+.form-row label{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);margin-bottom:5px}
+.btn-row{display:flex;gap:8px;margin-top:8px}
+.btn-row button{flex:1;padding:9px;border-radius:8px;border:none;font-size:13px;font-weight:700;cursor:pointer}
+.save-btn{background:var(--navy);color:#fff}
+.cancel-btn{background:var(--sand);color:var(--ink-soft);border:1px solid var(--line)!important}
+.add-stop-card{background:var(--card);border:1.5px dashed var(--line);border-radius:var(--radius);padding:14px;margin-top:8px}
+.add-stop-card h4{margin:0 0 10px;font-size:13.5px;color:var(--navy)}
+.grid-t{display:grid;grid-template-columns:100px 1fr;gap:8px;margin-bottom:8px}
+.card{background:var(--card);border-radius:var(--radius);padding:16px;margin-bottom:14px;border:1px solid var(--line)}
+.card h3{margin:0 0 12px;font-size:14.5px;color:var(--navy)}
+.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.card-head h3{margin:0}
+.mini-btn{border:1.5px solid var(--line);background:var(--sand);color:var(--navy);padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer}
+.summary-grid{display:flex;gap:10px}
+.summary-box{flex:1;background:var(--navy);color:#fff;border-radius:12px;padding:14px 12px;text-align:center}
+.summary-box .label{font-size:11.5px;color:rgba(255,255,255,.65);margin-bottom:4px}
+.summary-box .value{font-size:18px;font-weight:800}
+.summary-box .sub{font-size:11px;color:rgba(255,255,255,.6);margin-top:2px}
+.settle-msg{margin-top:12px;background:var(--red-soft);color:#7A2A22;padding:10px 12px;border-radius:10px;font-size:13px;font-weight:600;text-align:center;line-height:1.5}
+.summary-note,.sync-note{margin-top:8px;font-size:11.5px;color:var(--ink-soft);text-align:center}
+.traveler-row{display:flex;gap:8px;margin-bottom:8px}
+input,select{width:100%;padding:10px 11px;border-radius:9px;border:1.5px solid var(--line);font-size:14px;background:var(--sand);color:var(--ink);font-family:inherit}
+input:focus,select:focus{outline:none;border-color:var(--red)}
+.form-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.day-multi-select{display:flex;gap:8px;flex-wrap:wrap}
+.day-multi-select button{flex:1 1 auto;border:1.5px solid var(--line);background:var(--sand);color:var(--ink-soft);padding:9px 0;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;min-width:62px}
+.day-multi-select button.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn-primary{width:100%;padding:12px;background:var(--navy);color:#fff;border:none;border-radius:10px;font-size:14.5px;font-weight:700;cursor:pointer;margin-top:4px}
+.filter-row{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+.filter-row button{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--ink-soft);padding:6px 13px;border-radius:999px;font-size:12.5px;font-weight:600;cursor:pointer}
+.filter-row button.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.expense-item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin-bottom:8px}
+.cat-badge{width:38px;height:38px;border-radius:10px;background:#EFEBDF;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.expense-item .info{flex:1;min-width:0}
+.memo{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{font-size:12px;color:var(--ink-soft);margin-top:2px}
+.amount{font-size:14.5px;font-weight:800;color:var(--navy);flex-shrink:0;text-align:right}
+.amount small{display:block;font-size:10.5px;font-weight:500;color:var(--ink-soft)}
+.expense-item .del{background:none;border:none;color:var(--danger);font-size:18px;cursor:pointer;padding:2px 4px}
+.empty-state{text-align:center;color:var(--ink-soft);font-size:13.5px;padding:30px 10px}
+.cat-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.cat-icon{font-size:16px;width:22px;text-align:center}
+.cat-info{flex:1;min-width:0}
+.cat-label-line{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px}
+.cat-name{font-weight:700}.cat-amount{color:var(--ink-soft);font-weight:600}
+.cat-bar-track{background:var(--sand);border-radius:999px;height:8px;overflow:hidden}
+.cat-bar-fill{height:100%;background:var(--red);border-radius:999px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy-deep);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:100;max-width:80%;text-align:center}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <button class="gear" onclick="openSettings()" title="설정">⚙️</button>
+    <h1>🏯 오사카 3박 4일 여행</h1>
+    <p id="headerDates"></p>
+    <span class="mode-badge" id="modeBadge"></span>
+  </header>
+  <div class="banner warn" id="warnBanner"></div>
+  <div class="banner info" id="infoBanner"></div>
+  <nav class="tabs">
+    <button id="tabBtn-itinerary" class="active" onclick="switchTab('itinerary')">일정</button>
+    <button id="tabBtn-expense" onclick="switchTab('expense')">비용 정산</button>
+  </nav>
+  <main>
+    <section id="view-itinerary" class="view active">
+      <div class="day-pills" id="dayPills"></div>
+      <h2 class="day-title" id="dayTitle"></h2>
+      <div class="day-note" id="dayNote"></div>
+      <div class="edit-toggle-row">
+        <div class="date-edit" id="dateEdit"><span>출발일</span><input type="date" id="startDateInput" onchange="changeStartDate(this.value)" /></div>
+        <button id="editModeBtn" onclick="toggleEditMode()" style="margin-left:auto">✎ 일정 수정하기</button>
+      </div>
+      <div id="timeline"></div>
+      <div id="addStopWrap"></div>
+    </section>
+
+    <section id="view-expense" class="view">
+      <div class="card">
+        <h3>인원</h3>
+        <div id="travelerRows"></div>
+        <div class="sync-note">이름은 자동 저장되고 같이 보는 사람에게도 반영돼요</div>
+      </div>
+      <div class="card">
+        <h3>총 정산 현황</h3>
+        <div class="summary-grid" id="summaryGrid"></div>
+        <div class="settle-msg" id="settleMsg"></div>
+        <div class="summary-note" id="summaryNote"></div>
+        <div class="form-row" style="margin-top:14px;margin-bottom:0">
+          <label>환율 (100엔당 원)</label>
+          <input type="number" id="rateInput" inputmode="numeric" onchange="changeRate(this.value)" />
+        </div>
+      </div>
+      <div class="card"><h3>카테고리별 지출</h3><div id="categoryChart"></div></div>
+      <div class="card">
+        <h3>지출 추가하기</h3>
+        <div class="form-row"><label>내용</label><input type="text" id="inpMemo" placeholder="예: 타코야키" /></div>
+        <div class="form-grid2">
+          <div class="form-row"><label>금액 (엔 ¥)</label><input type="number" id="inpAmount" placeholder="0" inputmode="numeric" /></div>
+          <div class="form-row"><label>결제한 사람</label><select id="inpPayer"></select></div>
+        </div>
+        <div class="form-row"><label>날짜 (여러 날 선택 가능)</label><div class="day-multi-select" id="inpDayMulti"></div></div>
+        <div class="form-row">
+          <label>카테고리</label>
+          <select id="inpCategory">
+            <option value="food">🍽 식비</option><option value="transport">🚃 교통</option><option value="stay">🏨 숙소</option>
+            <option value="activity">🎟 액티비티</option><option value="shopping">🛍 쇼핑</option><option value="etc">💬 기타</option>
+          </select>
+        </div>
+        <button class="btn-primary" onclick="addExpense()">추가하기</button>
+      </div>
+      <div class="card" style="padding-bottom:6px">
+        <div class="card-head"><h3>지출 내역</h3><button class="mini-btn" onclick="copyExpenseText()">📋 복사하기</button></div>
+        <div class="filter-row" id="dayFilterRow"></div>
+        <div id="expenseList"></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="modal" id="settingsModal">
+  <div class="modal-box">
+    <h3>⚙️ 공유 설정</h3>
+    <p class="help">일정은 GitHub 저장소의 data.json 에 저장돼요. 보기만 할 때는 토큰이 필요 없고(공개 저장소), 수정하려면 토큰이 필요해요. 토큰은 이 기기 브라우저에만 저장되고 파일에는 들어가지 않아요.</p>
+    <div class="form-row"><label>저장소 (아이디/저장소이름)</label><input type="text" id="setRepo" placeholder="예: myid/osaka-trip-data" autocapitalize="off" /></div>
+    <div class="form-row"><label>토큰 (수정 권한)</label><input type="password" id="setToken" placeholder="github_pat_..." autocomplete="off" /></div>
+    <div class="btn-row"><button class="save-btn" onclick="saveSettings()">저장</button><button class="cancel-btn" onclick="closeSettings()">닫기</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ 기본 데이터 (공유 저장소가 비어 있을 때 사용) ============ */
+const DAY_TITLES = {
+  1: "난바 · 도톤보리 첫날 먹방",
+  2: "오사카성 & 우메다 야경",
+  3: "교토 당일치기",
+  4: "쇼핑 & 귀국",
+};
+const DAY_NOTES = {
+  3: "※ 3일차는 교토 당일치기예요. 오사카↔교토 왕복 약 1시간씩 걸려요. 후시미이나리는 아침 일찍 갈수록 한산해요.",
+};
+const DEFAULT_ITINERARY = {
+  "1": [
+    {id:101,time:"10:30",name:"✈️ 간사이공항(KIX) 도착",blurb:"입국 수속 후 난카이 라피트로 난바 이동 (약 40분) · 이코카/ICOCA 구매 또는 모바일 교통카드 준비"},
+    {id:102,time:"12:00~13:00",name:"🏨 난바 도착 & 숙소 짐 맡기기",blurb:"체크인은 보통 15:00 이후, 먼저 짐만 맡기고 출발"},
+    {id:103,time:"13:00~14:00",name:"🍜 점심: 이치란 라멘 도톤보리점 (후보)",blurb:"[후보] 줄이 길면 근처 쿠시카츠·오코노미야키 맛집으로 변경 가능"},
+    {id:104,time:"14:15~16:00",name:"🛍️ 신사이바시스지 상점가",blurb:"드럭스토어·쇼핑 거리 구경, 길거리 간식"},
+    {id:105,time:"16:00~17:00",name:"⛩️ 호젠지 요코초 & 난바 야사카 신사",blurb:"이끼 낀 불상과 골목 분위기 산책"},
+    {id:106,time:"17:30~18:30",name:"📸 도톤보리 글리코 사인",blurb:"해 질 무렵 인증샷, 도톤보리 강변 산책"},
+    {id:107,time:"19:00~20:30",name:"🍽️ 저녁: 미정",blurb:"[미정] 타코야키 / 쿠시카츠 다루마 / 오코노미야키 중 당일 결정"},
+    {id:108,time:"21:00",name:"🏡 숙소 체크인 & 휴식",blurb:""}
+  ],
+  "2": [
+    {id:201,time:"09:30~11:30",name:"🏯 오사카성 공원 & 천수각",blurb:"천수각 전망대, 해자와 성벽 산책 · 지하철 타니마치욘초메역"},
+    {id:202,time:"12:00~13:00",name:"🍽️ 점심: 미정",blurb:"[미정] 오사카성 근처 또는 우메다로 이동해서 먹기"},
+    {id:203,time:"13:30~15:00",name:"🛍️ 그랜드 프론트 오사카 & 한큐 3번가",blurb:"우메다 쇼핑·카페 타임"},
+    {id:204,time:"16:30~18:00",name:"🌇 [예약필요] 우메다 스카이빌딩 공중정원",blurb:"일몰 시간대 입장 추천 · 온라인 티켓 사전 구매"},
+    {id:205,time:"18:30~20:30",name:"🥩 저녁: 우메다 지하 이자카야 거리 (후보)",blurb:"[후보] 오코노미야키 '치보' 등 줄 서는 곳은 대기 시간 확인"},
+    {id:206,time:"21:00",name:"🏡 숙소 복귀",blurb:""}
+  ],
+  "3": [
+    {id:301,time:"07:30~08:30",name:"🚃 오사카 → 교토 이동",blurb:"JR 신쾌속 약 30분 (오사카역/신오사카) 또는 한큐 우메다→가와라마치"},
+    {id:302,time:"08:45~10:30",name:"⛩️ 후시미 이나리 타이샤",blurb:"천 개의 도리이, 중간 전망 포인트까지만 걸어도 충분"},
+    {id:303,time:"11:30~12:30",name:"🍱 점심: 미정",blurb:"[미정] 기온 / 니시키 시장 근처에서 결정"},
+    {id:304,time:"13:00~14:30",name:"🍡 니시키 시장",blurb:"교토 먹거리 골목 구경과 간식"},
+    {id:305,time:"15:00~16:30",name:"🏯 기요미즈데라 & 산넨자카·니넨자카",blurb:"전망 무대와 전통 거리 산책"},
+    {id:306,time:"17:00~18:00",name:"🌸 기온 · 하나미코지",blurb:"저녁 무렵 게이샤 거리 분위기"},
+    {id:307,time:"18:30~20:00",name:"🍽️ 저녁: 미정",blurb:"[미정] 교토에서 먹고 갈지, 오사카 돌아와서 먹을지 결정"},
+    {id:308,time:"21:00",name:"🏡 숙소 복귀",blurb:""}
+  ],
+  "4": [
+    {id:401,time:"09:30",name:"🚪 숙소 체크아웃",blurb:"짐 맡기기 또는 바로 이동"},
+    {id:402,time:"10:00~11:30",name:"🐟 구로몬 시장",blurb:"해산물 꼬치·딸기 대복 등 아침 먹거리"},
+    {id:403,time:"11:30~13:00",name:"🛍️ 난바 마지막 쇼핑 & 점심",blurb:"기념품·드럭스토어 쇼핑 마무리"},
+    {id:404,time:"14:00~15:00",name:"🚃 난바 → 간사이공항 이동",blurb:"난카이 라피트 약 40분"},
+    {id:405,time:"17:30",name:"✈️ 오사카 출발",blurb:"항공편 시간에 맞게 수정해 주세요"}
+  ]
+};
+const CATEGORY_ICON={food:"🍽",transport:"🚃",stay:"🏨",activity:"🎟",shopping:"🛍",etc:"💬"};
+const CATEGORY_LABEL={food:"식비",transport:"교통",stay:"숙소",activity:"액티비티",shopping:"쇼핑",etc:"기타"};
+const CATEGORY_ORDER=["food","transport","stay","activity","shopping","etc"];
+const SHARED_PAYER="공동경비";
+const WEEK=["일","월","화","수","목","금","토"];
+
+function defaultState(){
+  return {
+    startDate:"2027-03-04",
+    rate:900,
+    travelers:["나","친구"],
+    expenses:[],
+    itinerary:JSON.parse(JSON.stringify(DEFAULT_ITINERARY))
+  };
+}
+let state=defaultState();
+let currentDay=1,currentFilter="all",editMode=false,editingStopId=null,selectedExpenseDays=[1];
+
+/* ============ GitHub 저장소 연동 ============ */
+// ★ 여기에 "깃허브아이디/저장소이름" 을 적어두면 친구들은 토큰만 입력하면 돼요.
+const GH_REPO_DEFAULT="tndus6612-ra/osaka-trip-data";
+const GH_PATH="data.json";
+const LS_KEY="osaka-trip-settings-v1";
+let cfg={repo:GH_REPO_DEFAULT,token:""};
+try{const o=JSON.parse(localStorage.getItem(LS_KEY)||"{}");if(o.repo)cfg.repo=o.repo;if(o.token)cfg.token=o.token;}catch(e){}
+function saveCfg(){try{localStorage.setItem(LS_KEY,JSON.stringify({repo:cfg.repo,token:cfg.token}));}catch(e){}}
+function repoOk(){return /^[\w.-]+\/[\w.-]+$/.test(cfg.repo)&&cfg.repo!=="OWNER/REPO";}
+function canWrite(){return repoOk()&&!!cfg.token;}
+function apiUrl(){return `https://api.github.com/repos/${cfg.repo}/contents/${GH_PATH}`;}
+function hdr(){const h={Accept:"application/vnd.github+json"};if(cfg.token)h.Authorization="Bearer "+cfg.token;return h;}
+function setBanner(id,msg){const el=document.getElementById(id);el.textContent=msg||"";el.style.display=msg?"block":"none";}
+function userIsTyping(){const a=document.activeElement;return a&&(a.tagName==="INPUT"||a.tagName==="SELECT");}
+function b64ToUtf8(b){const bin=atob(b.replace(/\s/g,""));const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u);}
+function utf8ToB64(t){const u=new TextEncoder().encode(t);let bin="";for(let i=0;i<u.length;i+=8192)bin+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(bin);}
+
+let remoteSha=null,saving=false;
+function applyRemote(raw){
+  try{
+    const p=JSON.parse(raw);
+    if(p&&Array.isArray(p.travelers)&&p.itinerary){
+      p.expenses=(p.expenses||[]).map(e=>({...e,day:Array.isArray(e.day)?e.day.map(Number):[Number(e.day)]}));
+      state=p;return true;
+    }
+  }catch(e){}
+  return false;
+}
+// 반환: "ok" | "missing"
+async function pull(){
+  const r=await fetch(apiUrl(),{headers:hdr(),cache:"no-store"});
+  if(r.status===404){remoteSha=null;return "missing";}
+  if(!r.ok) throw new Error("GET "+r.status);
+  const j=await r.json();
+  remoteSha=j.sha;
+  if(j.content) applyRemote(b64ToUtf8(j.content));
+  return "ok";
+}
+// 반환: "ok" | "conflict" | "auth" | "notfound" | "error"
+async function push(){
+  const body={message:"update trip data",content:utf8ToB64(JSON.stringify(state,null,1))};
+  if(remoteSha) body.sha=remoteSha;
+  const r=await fetch(apiUrl(),{method:"PUT",headers:{...hdr(),"Content-Type":"application/json"},body:JSON.stringify(body)});
+  if(r.ok){const j=await r.json();remoteSha=j.content.sha;return "ok";}
+  if(r.status===409||r.status===422) return "conflict";
+  if(r.status===401||r.status===403) return "auth";
+  if(r.status===404) return "notfound";
+  return "error";
+}
+// fn(state)로 수정 후 저장. 충돌 나면 최신본을 받아 같은 수정을 다시 적용해서 친구 수정이 덮어써지지 않게 함
+async function update(fn,after){
+  if(!canWrite()){openSettings();return false;}
+  saving=true;
+  try{
+    fn(state);if(after)after();
+    for(let i=0;i<4;i++){
+      let r;
+      try{r=await push();}catch(e){r="error";}
+      if(r==="ok"){setBanner("warnBanner","");return true;}
+      if(r==="conflict"){try{await pull();}catch(e){break;}fn(state);if(after)after();continue;}
+      if(r==="auth") setBanner("warnBanner","⚠️ 토큰이 올바르지 않거나 이 저장소에 쓸 권한이 없어요. 우측 상단 ⚙️에서 다시 확인해주세요.");
+      else if(r==="notfound") setBanner("warnBanner","⚠️ 저장소를 찾을 수 없어요. 저장소 이름과 토큰의 접근 권한을 확인해주세요.");
+      else setBanner("warnBanner","⚠️ 저장에 실패했어요. 인터넷 연결을 확인하고 다시 시도해주세요.");
+      break;
+    }
+    showToast("저장에 실패했어요");
+    return false;
+  }finally{saving=false;}
+}
+function renderStatus(){
+  document.getElementById("modeBadge").textContent=canWrite()?"✏️ 편집 가능":"🔒 읽기 전용";
+}
+async function initStorage(){
+  renderStatus();
+  if(!repoOk()){
+    setBanner("infoBanner","처음이시네요! 우측 상단 ⚙️에서 저장소 이름과 토큰을 입력하면 일정이 공유돼요.");
+    return;
+  }
+  try{
+    const r=await pull();
+    if(r==="missing") setBanner("infoBanner","아직 저장된 일정이 없어요(또는 저장소를 찾을 수 없어요). 토큰을 입력하고 첫 수정을 하면 자동으로 만들어져요.");
+    else if(!canWrite()) setBanner("infoBanner","지금은 읽기 전용이에요. 수정하려면 우측 상단 ⚙️에서 토큰을 입력하세요.");
+    renderAll();
+  }catch(e){
+    console.error(e);
+    setBanner("warnBanner","⚠️ 저장소에서 일정을 불러오지 못했어요. (비공개 저장소라면 토큰을 입력해야 보여요)");
+  }
+  setInterval(async()=>{
+    if(document.hidden||saving||userIsTyping()||editingStopId!==null||!repoOk()) return;
+    const before=remoteSha;
+    try{await pull();if(remoteSha!==before){renderAll();}}catch(e){}
+  },45000);
+}
+
+/* ============ 설정 창 ============ */
+function openSettings(){
+  document.getElementById("setRepo").value=repoOk()?cfg.repo:"";
+  document.getElementById("setToken").value=cfg.token;
+  document.getElementById("settingsModal").style.display="flex";
+}
+function closeSettings(){document.getElementById("settingsModal").style.display="none";}
+async function saveSettings(){
+  cfg.repo=document.getElementById("setRepo").value.trim().replace(/^https?:\/\/github\.com\//,"").replace(/\/$/,"");
+  cfg.token=document.getElementById("setToken").value.trim();
+  saveCfg();closeSettings();setBanner("warnBanner","");setBanner("infoBanner","");
+  renderStatus();
+  try{const r=await pull();if(r==="missing")setBanner("infoBanner","아직 저장된 일정이 없어요. 첫 수정을 하면 자동으로 만들어져요.");renderAll();showToast("설정이 저장됐어요");}
+  catch(e){setBanner("warnBanner","⚠️ 저장소에서 불러오지 못했어요. 저장소 이름을 확인해주세요.");}
+}
+
+/* ============ 날짜 ============ */
+function dayDateObj(d){const [y,m,dd]=state.startDate.split("-").map(Number);return new Date(y,m-1,dd+d-1);}
+function dayDate(d){const o=dayDateObj(d);return `${o.getMonth()+1}/${o.getDate()}`;}
+function dayWeek(d){return WEEK[dayDateObj(d).getDay()];}
+function dayDateLabel(d){return `${dayDate(d)}(${dayWeek(d)})`;}
+function dayShort(d){return `${d}일차`;}
+async function changeStartDate(v){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(v)) return;
+  await update(s=>{s.startDate=v;},renderAll);
+}
+async function changeRate(v){
+  const n=Number(v);if(!n||n<=0) return;
+  await update(s=>{s.rate=n;},()=>{renderSummary();renderExpenseList();});
+}
+
+/* ============ 탭 ============ */
+function switchTab(t){
+  for(const k of ["itinerary","expense"]){
+    document.getElementById("view-"+k).classList.toggle("active",k===t);
+    document.getElementById("tabBtn-"+k).classList.toggle("active",k===t);
+  }
+}
+
+/* ============ 일정 ============ */
+function renderHeader(){
+  document.getElementById("headerDates").textContent=`${state.startDate.replace(/-/g,".")} ~ ${dayDateObj(4).getFullYear()}.${dayDateObj(4).getMonth()+1}.${dayDateObj(4).getDate()} · 같이 보고 같이 수정해요`;
+  document.getElementById("startDateInput").value=state.startDate;
+}
+function renderDayPills(){
+  const el=document.getElementById("dayPills");el.innerHTML="";
+  [1,2,3,4].forEach(d=>{
+    const b=document.createElement("button");
+    b.innerHTML=`${dayShort(d)}<span class="pill-date">${dayDateLabel(d)}</span>`;
+    b.className=d===currentDay?"active":"";
+    b.onclick=()=>{currentDay=d;editingStopId=null;renderDayPills();renderDayTitle();renderTimeline();};
+    el.appendChild(b);
+  });
+}
+function renderDayTitle(){
+  document.getElementById("dayTitle").textContent=`Day ${currentDay} | ${DAY_TITLES[currentDay]||""}`;
+  document.getElementById("dayNote").textContent=DAY_NOTES[currentDay]||"";
+}
+function toggleEditMode(){
+  editMode=!editMode;editingStopId=null;
+  const b=document.getElementById("editModeBtn");
+  b.textContent=editMode?"✓ 수정 완료":"✎ 일정 수정하기";
+  b.classList.toggle("on",editMode);
+  document.getElementById("dateEdit").style.display=editMode?"flex":"none";
+  renderTimeline();
+}
+function cleanPlaceName(name){
+  let n=name.trim();
+  n=n.replace(/^[\p{Extended_Pictographic}️‍]+\s*/u,"").trim();
+  n=n.replace(/\[[^\]]*\]/g,"").replace(/\([^)]*\)/g,"").trim();
+  n=n.replace(/^(점심|저녁|아침|간식|픽업|체크인|체크아웃|숙소|호텔|쇼핑)\s*[:：]\s*/,"").trim();
+  return n.replace(/\s+/g," ").trim()||name.trim();
+}
+function mapLinkFor(name){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("오사카 "+cleanPlaceName(name));}
+function startsWithEmoji(s){try{return /^\p{Extended_Pictographic}/u.test(s.trim());}catch(e){return true;}}
+const EMOJI_RULES=[[/오사카성|천수각|성곽|[가-힣]성 |[가-힣]성$/,"🏯"],[/공항|비행기|출국|귀국/,"✈️"],[/카페|커피/,"☕"],[/식당|맛집|점심|저녁|아침|라멘|이자카야|꼬치|오코노미야키|타코야키/,"🍽️"],[/빵|베이커리|디저트|케이크/,"🧁"],[/시장|쇼핑|기념품|상점가|드럭스토어/,"🛍️"],[/성|신사|사원|절/,"⛩️"],[/숙소|호텔|체크인|체크아웃/,"🏡"],[/전철|지하철|기차|이동|JR/,"🚃"],[/전망|야경|스카이/,"🌇"],[/미술관|박물관|전시/,"🖼️"],[/온천|스파/,"♨️"]];
+const LEAD_EMOJI=/^[\p{Extended_Pictographic}️‍]+\s*/u;
+function leadEmoji(s){try{const m=s.trim().match(LEAD_EMOJI);return m?m[0].trim():"";}catch(e){return "";}}
+function stripEmoji(s){try{return s.trim().replace(LEAD_EMOJI,"").trim();}catch(e){return s.trim();}}
+function guessEmoji(t){for(const [re,e] of EMOJI_RULES) if(re.test(t)) return e;return null;}
+function withAutoEmoji(name){
+  const t=name.trim();if(!t||startsWithEmoji(t)) return t;
+  return `${guessEmoji(t)||"📍"} ${t}`;
+}
+// 제목 글자를 바꿨는데 이모티콘은 예전 그대로면, 새 제목에 맞는 이모티콘으로 교체
+function refreshEmoji(newName,oldName){
+  if(!oldName) return newName;
+  const ne=leadEmoji(newName),oe=leadEmoji(oldName);
+  if(!ne||ne!==oe) return newName;
+  const text=stripEmoji(newName);
+  if(text===stripEmoji(oldName)) return newName;
+  const g=guessEmoji(text);
+  return g?`${g} ${text}`:newName;
+}
+const txt=s=>(s.name+" "+(s.blurb||""));
+const isUndecided=s=>/미정|정해야함/.test(txt(s));
+const isCandidate=s=>/후보/.test(txt(s));
+const isResv=s=>/예약\s?필요/.test(txt(s));
+
+function renderTimeline(){
+  const el=document.getElementById("timeline");el.innerHTML="";
+  const stops=(state.itinerary&&state.itinerary[String(currentDay)])||[];
+  stops.forEach((s,idx)=>{
+    const stop=document.createElement("div");stop.className="stop";
+    if(editMode&&editingStopId===s.id){
+      stop.innerHTML=`<div class="rail"><div class="dot"></div><div class="line"></div></div>
+      <div class="content"><div>
+        <div class="form-row"><label>시간</label><input type="text" id="edit-time-${s.id}" value="${esc(s.time)}" /></div>
+        <div class="form-row"><label>장소 / 일정명</label><input type="text" id="edit-name-${s.id}" value="${esc(s.name)}" /></div>
+        <div class="form-row"><label>메모</label><input type="text" id="edit-blurb-${s.id}" value="${esc(s.blurb||"")}" /></div>
+        <div class="btn-row"><button class="save-btn" onclick="saveStopEdit(${Number(s.id)})">저장</button><button class="cancel-btn" onclick="cancelStopEdit()">취소</button></div>
+      </div></div>`;
+    }else{
+      stop.innerHTML=`<div class="rail"><div class="time">${esc(s.time)}</div><div class="dot"></div><div class="line"></div></div>
+      <div class="content ${editMode?"editing-actions":""}">
+        ${editMode?`<div class="stop-actions">
+          <button ${idx===0?'disabled style="opacity:.35"':""} onclick="moveStop(${Number(s.id)},-1)">↑</button>
+          <button ${idx===stops.length-1?'disabled style="opacity:.35"':""} onclick="moveStop(${Number(s.id)},1)">↓</button>
+          <button onclick="startStopEdit(${Number(s.id)})">✎</button>
+          <button class="del" onclick="deleteStop(${Number(s.id)})">✕</button></div>`:""}
+        <p class="name">${esc(s.name)}</p>
+        ${s.blurb?`<p class="blurb">${esc(s.blurb)}</p>`:""}
+        ${isUndecided(s)?'<span class="badge b-undecided">🔸 아직 정해야 함</span>':""}
+        ${isCandidate(s)?'<span class="badge b-cand">🔹 후보 (변경 가능)</span>':""}
+        ${isResv(s)?'<span class="badge b-resv">🔖 예약 필요</span>':""}
+        <a class="map-link" href="${mapLinkFor(s.name)}" target="_blank" rel="noopener">📍 지도에서 보기</a>
+      </div>`;
+    }
+    el.appendChild(stop);
+  });
+  renderAddStopForm();
+}
+function renderAddStopForm(){
+  const w=document.getElementById("addStopWrap");
+  if(!editMode){w.innerHTML="";return;}
+  w.innerHTML=`<div class="add-stop-card"><h4>+ ${currentDay}일차 (${dayDateLabel(currentDay)})에 일정 추가</h4>
+    <div class="grid-t"><input type="text" id="newStopTime" placeholder="시간 (예: 15:00)" /><input type="text" id="newStopName" placeholder="장소 / 일정명 (이모지 자동 추가)" /></div>
+    <div class="form-row"><input type="text" id="newStopBlurb" placeholder="메모 (선택)" /></div>
+    <button class="btn-primary" onclick="addStop()">일정 추가</button></div>`;
+}
+function startStopEdit(id){editingStopId=id;renderTimeline();}
+function cancelStopEdit(){editingStopId=null;renderTimeline();}
+function normalizeTime(t){
+  if(!t||t==="--:--") return t;
+  return t.split("~").map(seg=>{const m=seg.trim().match(/^(\d{1,2}):(\d{2})$/);return m?m[1].padStart(2,"0")+":"+m[2]:seg.trim();}).join("~");
+}
+function sortDay(s,k){
+  s.itinerary[k].sort((a,b)=>a.time==="--:--"?1:b.time==="--:--"?-1:a.time.localeCompare(b.time));
+}
+async function saveStopEdit(id){
+  const time=normalizeTime(document.getElementById("edit-time-"+id).value.trim());
+  const name=withAutoEmoji(document.getElementById("edit-name-"+id).value.trim());
+  const blurb=document.getElementById("edit-blurb-"+id).value.trim();
+  if(!name){showToast("일정명을 입력해주세요");return;}
+  const day=String(currentDay);
+  const ok=await update(s=>{const list=s.itinerary[day]||[];const i=list.findIndex(x=>x.id===id);if(i!==-1)list[i]={...list[i],time:time||list[i].time,name:refreshEmoji(name,list[i].name),blurb};sortDay(s,day);},()=>{editingStopId=null;renderTimeline();});
+  if(ok) showToast("일정이 수정됐어요");
+}
+async function moveStop(id,dir){
+  const day=String(currentDay);
+  await update(s=>{const list=s.itinerary[day]||[];const i=list.findIndex(x=>x.id===id),j=i+dir;if(i===-1||j<0||j>=list.length)return;[list[i],list[j]]=[list[j],list[i]];},renderTimeline);
+}
+async function deleteStop(id){
+  const k=String(currentDay);
+  if(await update(s=>{s.itinerary[k]=(s.itinerary[k]||[]).filter(x=>x.id!==id);},renderTimeline)) showToast("일정이 삭제됐어요");
+}
+async function addStop(){
+  const time=normalizeTime(document.getElementById("newStopTime").value.trim());
+  const name=withAutoEmoji(document.getElementById("newStopName").value.trim());
+  const blurb=document.getElementById("newStopBlurb").value.trim();
+  if(!name){showToast("일정명을 입력해주세요");return;}
+  const k=String(currentDay),nid=Date.now();
+  const ok=await update(s=>{if(!s.itinerary[k])s.itinerary[k]=[];if(s.itinerary[k].some(x=>x.id===nid))return;s.itinerary[k].push({id:nid,time:time||"--:--",name,blurb});sortDay(s,k);},renderTimeline);
+  if(ok) showToast("일정이 추가됐어요");
+}
+
+/* ============ 비용 ============ */
+function renderTravelerRows(){
+  const el=document.getElementById("travelerRows");
+  if(userIsTyping()&&el.children.length===state.travelers.length){renderPayerOptions();return;}
+  el.innerHTML="";
+  state.travelers.forEach((n,i)=>{
+    const r=document.createElement("div");r.className="traveler-row";
+    r.innerHTML=`<input type="text" value="${esc(n)}" onchange="updateTravelerName(${i},this.value)" />`;
+    el.appendChild(r);
+  });
+  renderPayerOptions();
+}
+function renderPayerOptions(){
+  const sel=document.getElementById("inpPayer"),prev=sel.value;
+  sel.innerHTML=state.travelers.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join("")+`<option value="${SHARED_PAYER}">💳 ${SHARED_PAYER}</option>`;
+  if([...state.travelers,SHARED_PAYER].includes(prev)) sel.value=prev;
+}
+function renderDayMultiSelect(){
+  const el=document.getElementById("inpDayMulti");el.innerHTML="";
+  [1,2,3,4].forEach(d=>{
+    const b=document.createElement("button");b.type="button";b.textContent=dayShort(d);
+    b.className=selectedExpenseDays.includes(d)?"active":"";
+    b.onclick=()=>{selectedExpenseDays=selectedExpenseDays.includes(d)?selectedExpenseDays.filter(x=>x!==d):[...selectedExpenseDays,d];renderDayMultiSelect();};
+    el.appendChild(b);
+  });
+}
+function renderDayFilterRow(){
+  const el=document.getElementById("dayFilterRow");el.innerHTML="";
+  [{v:"all",l:"전체"},...[1,2,3,4].map(d=>({v:String(d),l:`${d}일차 ${dayDate(d)}`}))].forEach(o=>{
+    const b=document.createElement("button");b.textContent=o.l;b.className=currentFilter===o.v?"active":"";
+    b.onclick=()=>{currentFilter=o.v;renderDayFilterRow();renderExpenseList();};
+    el.appendChild(b);
+  });
+}
+const yen=n=>"¥"+Number(n||0).toLocaleString("ko-KR");
+const won=n=>Math.round(Number(n||0)*state.rate/100).toLocaleString("ko-KR")+"원";
+function renderExpenseList(){
+  const el=document.getElementById("expenseList");
+  const list=state.expenses.filter(e=>currentFilter==="all"||(e.day||[]).includes(Number(currentFilter))).sort((a,b)=>(b.id||0)-(a.id||0));
+  if(!list.length){el.innerHTML='<div class="empty-state">아직 등록된 지출이 없어요.<br/>위에서 첫 지출을 추가해보세요 🧾</div>';return;}
+  el.innerHTML=list.map(e=>`<div class="expense-item">
+    <div class="cat-badge">${CATEGORY_ICON[e.category]||"💬"}</div>
+    <div class="info"><div class="memo">${esc(e.memo||"(내용 없음)")}</div>
+    <div class="meta">${(e.day||[]).map(d=>d+"일차").join(",")} · ${CATEGORY_LABEL[e.category]||"기타"} · ${esc(e.payer)} 결제</div></div>
+    <div class="amount">${yen(e.amount)}<small>≈ ${won(e.amount)}</small></div>
+    <button class="del" onclick="deleteExpense(${Number(e.id)})">✕</button></div>`).join("");
+}
+function computeTotals(){
+  const sum=a=>a.reduce((s,e)=>s+(Number(e.amount)||0),0);
+  const total=sum(state.expenses);
+  const personal=sum(state.expenses.filter(e=>e.payer!==SHARED_PAYER));
+  const n=state.travelers.length||1,fair=personal/n;
+  const paid={};state.travelers.forEach(t=>paid[t]=0);
+  state.expenses.forEach(e=>{if(e.payer===SHARED_PAYER) return;paid[e.payer]=(paid[e.payer]||0)+(Number(e.amount)||0);});
+  const byCat={};CATEGORY_ORDER.forEach(c=>byCat[c]=0);
+  state.expenses.forEach(e=>{byCat[e.category]=(byCat[e.category]||0)+(Number(e.amount)||0);});
+  return {total,fair,paid,byCat,hasShared:state.expenses.some(e=>e.payer===SHARED_PAYER)};
+}
+function renderSummary(){
+  const {total,fair,paid,hasShared}=computeTotals();
+  document.getElementById("summaryGrid").innerHTML=`
+    <div class="summary-box"><div class="label">총 지출</div><div class="value">${yen(total)}</div><div class="sub">≈ ${won(total)}</div></div>
+    <div class="summary-box"><div class="label">1인당 부담</div><div class="value">${yen(Math.round(fair))}</div><div class="sub">≈ ${won(fair)}</div></div>`;
+  const msg=document.getElementById("settleMsg");
+  if(total===0) msg.textContent="지출을 추가하면 정산 결과가 여기 표시돼요";
+  else{
+    const nets=state.travelers.map(t=>({name:t,net:(paid[t]||0)-fair}));
+    if(nets.length===2){
+      const [a,b]=nets,diff=Math.round(Math.abs(a.net));
+      if(diff<1) msg.textContent="이미 정산 완료! 두 분이 낸 금액이 같아요 🎉";
+      else{const [from,to]=a.net>b.net?[b,a]:[a,b];msg.textContent=`${from.name}님이 ${to.name}님에게 ${yen(diff)} (≈ ${won(diff)}) 보내면 정산 끝!`;}
+    }else{
+      const parts=nets.filter(x=>Math.round(Math.abs(x.net))>=1).map(x=>x.net>0?`${x.name} +${yen(Math.round(x.net))} 받아야 함`:`${x.name} ${yen(Math.round(-x.net))} 더 내야 함`);
+      msg.textContent=parts.length?parts.join(" · "):"이미 정산 완료! 🎉";
+    }
+  }
+  document.getElementById("summaryNote").textContent=hasShared?"💳 공동경비 결제는 이미 함께 낸 걸로 보고 1인당 부담에서 제외했어요":"";
+  const ri=document.getElementById("rateInput");if(!userIsTyping()||document.activeElement!==ri) ri.value=state.rate;
+}
+function renderCategoryChart(){
+  const el=document.getElementById("categoryChart");
+  const {total,byCat}=computeTotals();
+  if(!total){el.innerHTML='<div class="empty-state" style="padding:14px 0">지출을 추가하면 카테고리별 그래프가 보여요</div>';return;}
+  el.innerHTML=CATEGORY_ORDER.map(c=>({c,a:byCat[c]||0})).filter(x=>x.a>0).sort((a,b)=>b.a-a.a).map(({c,a})=>{
+    const pct=Math.round(a/total*100);
+    return `<div class="cat-row"><div class="cat-icon">${CATEGORY_ICON[c]}</div><div class="cat-info">
+      <div class="cat-label-line"><span class="cat-name">${CATEGORY_LABEL[c]}</span><span class="cat-amount">${yen(a)} · ${pct}%</span></div>
+      <div class="cat-bar-track"><div class="cat-bar-fill" style="width:${pct}%"></div></div></div></div>`;
+  }).join("");
+}
+async function updateTravelerName(i,v){
+  await update(s=>{s.travelers[i]=v.trim()||s.travelers[i];},()=>{renderPayerOptions();renderSummary();renderExpenseList();});
+}
+async function addExpense(){
+  const memo=document.getElementById("inpMemo").value.trim();
+  const amount=Number(document.getElementById("inpAmount").value);
+  const payer=document.getElementById("inpPayer").value;
+  const day=[...selectedExpenseDays].sort((a,b)=>a-b);
+  const category=document.getElementById("inpCategory").value;
+  if(!amount||amount<=0){showToast("금액을 입력해주세요");return;}
+  if(!day.length){showToast("날짜를 하나 이상 선택해주세요");return;}
+  const nid=Date.now();
+  const ok=await update(s=>{if(s.expenses.some(x=>x.id===nid))return;s.expenses.push({id:nid,memo,amount,payer,day,category});},()=>{renderExpenseList();renderSummary();renderCategoryChart();});
+  if(ok){document.getElementById("inpMemo").value="";document.getElementById("inpAmount").value="";showToast("지출이 추가됐어요");}
+}
+async function deleteExpense(id){
+  await update(s=>{s.expenses=s.expenses.filter(e=>e.id!==id);},()=>{renderExpenseList();renderSummary();renderCategoryChart();});
+}
+function copyExpenseText(){
+  const L=[`🏯 오사카 여행 지출 내역 (${dayDate(1)}~${dayDate(4)})`,""];
+  [...state.expenses].sort((a,b)=>(a.id||0)-(b.id||0)).forEach(e=>{
+    L.push(`- [${(e.day||[]).map(d=>d+"일차").join(",")}] ${e.memo||"(내용 없음)"} (${CATEGORY_LABEL[e.category]||"기타"}): ${yen(e.amount)} (≈${won(e.amount)}) · ${e.payer} 결제`);
+  });
+  const {total,fair,hasShared}=computeTotals();
+  L.push("",`총 지출: ${yen(total)} (≈${won(total)})`,`1인당 부담: ${yen(Math.round(fair))} (≈${won(fair)})`);
+  if(hasShared) L.push("(공동경비 결제는 1인당 부담 계산에서 제외)");
+  L.push(document.getElementById("settleMsg").textContent);
+  const text=L.join("\n");
+  const ok=()=>showToast("지출 내역이 복사됐어요 📋");
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok).catch(()=>fallbackCopy(text,ok));
+  else fallbackCopy(text,ok);
+}
+function fallbackCopy(text,ok){
+  const ta=document.createElement("textarea");ta.value=text;ta.style.cssText="position:fixed;opacity:0";
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand("copy");ok();}catch(e){showToast("복사에 실패했어요");}
+  document.body.removeChild(ta);
+}
+
+/* ============ 유틸 ============ */
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+let toastTimer;
+function showToast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2200);}
+
+function renderAll(){
+  renderHeader();renderDayPills();renderDayTitle();renderTimeline();
+  renderDayFilterRow();renderDayMultiSelect();
+  renderTravelerRows();renderExpenseList();renderSummary();renderCategoryChart();
+}
+renderAll();
+initStorage();
+</script>
+</body>
+</html>
