@@ -134,7 +134,7 @@ input:focus,select:focus{outline:none;border-color:var(--red)}
 <div class="app">
   <header>
     <button class="gear" onclick="openSettings()" title="설정">⚙️</button>
-    <h1>🏯 오사카 3박 4일 여행</h1>
+    <h1>🏯 오사카 4박 5일 여행</h1>
     <p id="headerDates"></p>
     <span class="mode-badge" id="modeBadge"></span>
   </header>
@@ -227,49 +227,59 @@ input:focus,select:focus{outline:none;border-color:var(--red)}
 <script>
 /* ============ 기본 데이터 (공유 저장소가 비어 있을 때 사용) ============ */
 const DAY_TITLES = {
-  1: "난바 · 도톤보리 첫날 먹방",
-  2: "오사카성 & 우메다 야경",
-  3: "교토 당일치기",
-  4: "쇼핑 & 귀국",
+  1: "저녁 비행기로 오사카 입성",
+  2: "난바 · 도톤보리 먹방",
+  3: "오사카성 & 우메다 야경",
+  4: "교토 당일치기",
+  5: "새벽 출발 & 귀국",
 };
 const DAY_NOTES = {
-  3: "※ 3일차는 교토 당일치기예요. 오사카↔교토 왕복 약 1시간씩 걸려요. 후시미이나리는 아침 일찍 갈수록 한산해요.",
+  1: "※ 1일차는 20:40 출발 → 22:25 도착이에요. 입국 후 열차 막차가 빠듯할 수 있으니 시간을 꼭 확인하고, 숙소에 늦은 체크인을 미리 알려두세요.",
+  3: "※ 겨울에는 해가 일찍 져서(약 17시) 전망대는 해질녘 시간대로 잡았어요.",
+  4: "※ 교토 당일치기예요. 오사카↔교토 왕복 약 1시간씩 걸리고, 겨울에는 사찰 입장 마감이 이른 편(보통 16~17시)이니 오전부터 움직이세요.",
+  5: "※ 5일차는 10:50 출발이라 새벽에 숙소를 나서야 해요. 난카이선 첫차 시간을 전날 확인하고, 짐은 전날 밤에 미리 싸두세요. 도착 예정은 13:05예요.",
 };
+/* ============ DEFAULT ITINERARY DATA (used only if nothing saved yet) ============ */
 const DEFAULT_ITINERARY = {
   "1": [
-    {id:101,time:"10:30",name:"✈️ 간사이공항(KIX) 도착",blurb:"입국 수속 후 난카이 라피트로 난바 이동 (약 40분) · 이코카/ICOCA 구매 또는 모바일 교통카드 준비"},
-    {id:102,time:"12:00~13:00",name:"🏨 난바 도착 & 숙소 짐 맡기기",blurb:"체크인은 보통 15:00 이후, 먼저 짐만 맡기고 출발"},
-    {id:103,time:"13:00~14:00",name:"🍜 점심: 이치란 라멘 도톤보리점 (후보)",blurb:"[후보] 줄이 길면 근처 쿠시카츠·오코노미야키 맛집으로 변경 가능"},
-    {id:104,time:"14:15~16:00",name:"🛍️ 신사이바시스지 상점가",blurb:"드럭스토어·쇼핑 거리 구경, 길거리 간식"},
-    {id:105,time:"16:00~17:00",name:"⛩️ 호젠지 요코초 & 난바 야사카 신사",blurb:"이끼 낀 불상과 골목 분위기 산책"},
-    {id:106,time:"17:30~18:30",name:"📸 도톤보리 글리코 사인",blurb:"해 질 무렵 인증샷, 도톤보리 강변 산책"},
-    {id:107,time:"19:00~20:30",name:"🍽️ 저녁: 미정",blurb:"[미정] 타코야키 / 쿠시카츠 다루마 / 오코노미야키 중 당일 결정"},
-    {id:108,time:"21:00",name:"🏡 숙소 체크인 & 휴식",blurb:""}
+    {id:101,time:"20:40",name:"✈️ 출발 (한국 → 오사카)",blurb:"출발 2~3시간 전 공항 도착 · Visit Japan Web QR 미리 저장"},
+    {id:102,time:"22:25",name:"✈️ 간사이공항(KIX) 도착",blurb:"입국 심사·수하물 수령 약 50분~1시간 예상"},
+    {id:103,time:"23:20",name:"🚃 [확인필요] 공항 → 난바 이동",blurb:"난카이선 막차 시간 사전 확인 필수 · 놓치면 공항 리무진버스나 택시(요금 높음)"},
+    {id:104,time:"23:59",name:"🏨 숙소 늦은 체크인",blurb:"자정 전후 도착 예상 · 숙소에 늦은 체크인 미리 연락해 두기"}
   ],
   "2": [
-    {id:201,time:"09:30~11:30",name:"🏯 오사카성 공원 & 천수각",blurb:"천수각 전망대, 해자와 성벽 산책 · 지하철 타니마치욘초메역"},
-    {id:202,time:"12:00~13:00",name:"🍽️ 점심: 미정",blurb:"[미정] 오사카성 근처 또는 우메다로 이동해서 먹기"},
-    {id:203,time:"13:30~15:00",name:"🛍️ 그랜드 프론트 오사카 & 한큐 3번가",blurb:"우메다 쇼핑·카페 타임"},
-    {id:204,time:"16:30~18:00",name:"🌇 [예약필요] 우메다 스카이빌딩 공중정원",blurb:"일몰 시간대 입장 추천 · 온라인 티켓 사전 구매"},
-    {id:205,time:"18:30~20:30",name:"🥩 저녁: 우메다 지하 이자카야 거리 (후보)",blurb:"[후보] 오코노미야키 '치보' 등 줄 서는 곳은 대기 시간 확인"},
-    {id:206,time:"21:00",name:"🏡 숙소 복귀",blurb:""}
+    {id:201,time:"10:30~11:30",name:"☕ 늦은 아침: 난바 카페 (후보)",blurb:"[후보] 전날 늦게 잤으니 여유롭게 시작"},
+    {id:202,time:"12:30~13:30",name:"🍜 점심: 이치란 라멘 도톤보리점 (후보)",blurb:"[후보] 줄이 길면 근처 쿠시카츠·오코노미야키 맛집으로 변경 가능"},
+    {id:203,time:"14:00~16:00",name:"🛍️ 신사이바시스지 상점가",blurb:"드럭스토어·쇼핑 거리 구경, 길거리 간식"},
+    {id:204,time:"16:15~17:15",name:"⛩️ 호젠지 요코초 & 난바 야사카 신사",blurb:"이끼 낀 불상과 골목 분위기 산책"},
+    {id:205,time:"17:30~18:30",name:"📸 도톤보리 글리코 사인",blurb:"해 질 무렵 인증샷, 도톤보리 강변 산책"},
+    {id:206,time:"19:00~20:30",name:"🍽️ 저녁: 미정",blurb:"[미정] 타코야키 / 쿠시카츠 다루마 / 오코노미야키 중 당일 결정"},
+    {id:207,time:"21:00",name:"🏡 숙소 복귀",blurb:""}
   ],
   "3": [
-    {id:301,time:"07:30~08:30",name:"🚃 오사카 → 교토 이동",blurb:"JR 신쾌속 약 30분 (오사카역/신오사카) 또는 한큐 우메다→가와라마치"},
-    {id:302,time:"08:45~10:30",name:"⛩️ 후시미 이나리 타이샤",blurb:"천 개의 도리이, 중간 전망 포인트까지만 걸어도 충분"},
-    {id:303,time:"11:30~12:30",name:"🍱 점심: 미정",blurb:"[미정] 기온 / 니시키 시장 근처에서 결정"},
-    {id:304,time:"13:00~14:30",name:"🍡 니시키 시장",blurb:"교토 먹거리 골목 구경과 간식"},
-    {id:305,time:"15:00~16:30",name:"🏯 기요미즈데라 & 산넨자카·니넨자카",blurb:"전망 무대와 전통 거리 산책"},
-    {id:306,time:"17:00~18:00",name:"🌸 기온 · 하나미코지",blurb:"저녁 무렵 게이샤 거리 분위기"},
-    {id:307,time:"18:30~20:00",name:"🍽️ 저녁: 미정",blurb:"[미정] 교토에서 먹고 갈지, 오사카 돌아와서 먹을지 결정"},
-    {id:308,time:"21:00",name:"🏡 숙소 복귀",blurb:""}
+    {id:301,time:"09:30~11:30",name:"🏯 오사카성 공원 & 천수각",blurb:"천수각 전망대, 해자와 성벽 산책 · 지하철 타니마치욘초메역"},
+    {id:302,time:"12:00~13:00",name:"🍽️ 점심: 미정",blurb:"[미정] 오사카성 근처 또는 우메다로 이동해서 먹기"},
+    {id:303,time:"13:30~15:00",name:"🛍️ 그랜드 프론트 오사카 & 한큐 3번가",blurb:"우메다 쇼핑·카페 타임"},
+    {id:304,time:"16:30~18:00",name:"🌇 [예약필요] 우메다 스카이빌딩 공중정원",blurb:"일몰 시간대 입장 추천 · 온라인 티켓 사전 구매"},
+    {id:305,time:"18:30~20:30",name:"🥩 저녁: 우메다 지하 이자카야 거리 (후보)",blurb:"[후보] 오코노미야키 '치보' 등 줄 서는 곳은 대기 시간 확인"},
+    {id:306,time:"21:00",name:"🏡 숙소 복귀",blurb:""}
   ],
   "4": [
-    {id:401,time:"09:30",name:"🚪 숙소 체크아웃",blurb:"짐 맡기기 또는 바로 이동"},
-    {id:402,time:"10:00~11:30",name:"🐟 구로몬 시장",blurb:"해산물 꼬치·딸기 대복 등 아침 먹거리"},
-    {id:403,time:"11:30~13:00",name:"🛍️ 난바 마지막 쇼핑 & 점심",blurb:"기념품·드럭스토어 쇼핑 마무리"},
-    {id:404,time:"14:00~15:00",name:"🚃 난바 → 간사이공항 이동",blurb:"난카이 라피트 약 40분"},
-    {id:405,time:"17:30",name:"✈️ 오사카 출발",blurb:"항공편 시간에 맞게 수정해 주세요"}
+    {id:401,time:"07:30~08:30",name:"🚃 오사카 → 교토 이동",blurb:"JR 신쾌속 약 30분 (오사카역/신오사카) 또는 한큐 우메다→가와라마치"},
+    {id:402,time:"08:45~10:30",name:"⛩️ 후시미 이나리 타이샤",blurb:"천 개의 도리이, 중간 전망 포인트까지만 걸어도 충분"},
+    {id:403,time:"11:30~12:30",name:"🍱 점심: 미정",blurb:"[미정] 기온 / 니시키 시장 근처에서 결정"},
+    {id:404,time:"13:00~14:30",name:"🍡 니시키 시장",blurb:"교토 먹거리 골목 구경과 간식"},
+    {id:405,time:"15:00~16:30",name:"🏯 기요미즈데라 & 산넨자카·니넨자카",blurb:"전망 무대와 전통 거리 산책 (겨울 입장 마감 시간 확인)"},
+    {id:406,time:"17:00~18:00",name:"🌸 기온 · 하나미코지",blurb:"저녁 무렵 게이샤 거리 분위기"},
+    {id:407,time:"18:30~20:00",name:"🍽️ 저녁: 미정",blurb:"[미정] 교토에서 먹고 갈지, 오사카 돌아와서 먹을지 결정 · 크리스마스이브라 예약 추천"},
+    {id:408,time:"21:00",name:"🏡 숙소 복귀",blurb:"내일 새벽 출발 대비 짐 정리"}
+  ],
+  "5": [
+    {id:501,time:"06:30",name:"🚪 숙소 체크아웃 & 출발",blurb:"난카이선 첫차 시간 전날 확인 · 난바 → 간사이공항"},
+    {id:502,time:"07:15~08:00",name:"✈️ 간사이공항 도착 & 수하물·체크인",blurb:"난카이 라피트 약 40분 · 면세 쇼핑·기념품은 출국 심사 후에"},
+    {id:503,time:"08:30~10:00",name:"🛍️ 출국 심사 & 면세점",blurb:"남은 엔화 사용, 간식·기념품 마지막 쇼핑"},
+    {id:504,time:"10:50",name:"✈️ 오사카 출발",blurb:"탑승 시작 시간 확인"},
+    {id:505,time:"13:05",name:"✈️ 한국 도착 예정",blurb:""}
   ]
 };
 const CATEGORY_ICON={food:"🍽",transport:"🚃",stay:"🏨",activity:"🎟",shopping:"🛍",etc:"💬"};
@@ -278,11 +288,11 @@ const CATEGORY_ORDER=["food","transport","stay","activity","shopping","etc"];
 const SHARED_PAYER="공동경비";
 const WEEK=["일","월","화","수","목","금","토"];
 
-const DEFAULT_CHECKLIST_TEXT=["여권 유효기간 확인 (입국일 기준 6개월 이상 권장)","Visit Japan Web 등록 (입국 심사·세관 QR)","항공권·숙소 예약 내역 캡처해 두기","eSIM / 로밍 / 포켓와이파이 준비","엔화 환전 또는 해외결제 카드 준비","교통카드 준비 (ICOCA 또는 모바일 교통카드)","충전기·보조배터리·돼지코(일본 플러그)","우메다 스카이빌딩 등 예약 필요한 곳 예약","여행자 보험 가입","짐 무게·액체류 기내 반입 규정 확인"];
+const DEFAULT_CHECKLIST_TEXT=["여권 유효기간 확인 (입국일 기준 6개월 이상 권장)","Visit Japan Web 등록 (입국 심사·세관 QR)","항공권·숙소 예약 내역 캡처해 두기","eSIM / 로밍 / 포켓와이파이 준비","엔화 환전 또는 해외결제 카드 준비","교통카드 준비 (ICOCA 또는 모바일 교통카드)","충전기·보조배터리·돼지코(일본 플러그)","우메다 스카이빌딩 등 예약 필요한 곳 예약","여행자 보험 가입","짐 무게·액체류 기내 반입 규정 확인","숙소에 늦은 체크인(자정 전후) 미리 연락","12/21 밤 간사이공항→난바 막차 시간·대체 교통(택시/리무진) 확인","12/25 새벽 출발 대비: 전날 밤 짐 정리, 첫차 시간 확인"];
 function defaultChecklist(){return DEFAULT_CHECKLIST_TEXT.map((t,i)=>({id:9000+i,text:t,done:false}));}
 function defaultState(){
   return {
-    startDate:"2027-03-04",
+    startDate:"2026-12-21",
     rate:900,
     checklist:defaultChecklist(),
     trash:[],
@@ -431,12 +441,12 @@ function switchTab(t){
 
 /* ============ 일정 ============ */
 function renderHeader(){
-  document.getElementById("headerDates").textContent=`${state.startDate.replace(/-/g,".")} ~ ${dayDateObj(4).getFullYear()}.${dayDateObj(4).getMonth()+1}.${dayDateObj(4).getDate()} · 같이 보고 같이 수정해요`;
+  document.getElementById("headerDates").textContent=`${state.startDate.replace(/-/g,".")} ~ ${dayDateObj(5).getFullYear()}.${dayDateObj(5).getMonth()+1}.${dayDateObj(5).getDate()} · 같이 보고 같이 수정해요`;
   document.getElementById("startDateInput").value=state.startDate;
 }
 function renderDayPills(){
   const el=document.getElementById("dayPills");el.innerHTML="";
-  [1,2,3,4].forEach(d=>{
+  [1,2,3,4,5].forEach(d=>{
     const b=document.createElement("button");
     b.innerHTML=`${dayShort(d)}<span class="pill-date">${dayDateLabel(d)}</span>`;
     b.className=d===currentDay?"active":"";
@@ -619,7 +629,7 @@ function renderPayerOptions(){
 }
 function renderDayMultiSelect(){
   const el=document.getElementById("inpDayMulti");el.innerHTML="";
-  [1,2,3,4].forEach(d=>{
+  [1,2,3,4,5].forEach(d=>{
     const b=document.createElement("button");b.type="button";b.textContent=dayShort(d);
     b.className=selectedExpenseDays.includes(d)?"active":"";
     b.onclick=()=>{selectedExpenseDays=selectedExpenseDays.includes(d)?selectedExpenseDays.filter(x=>x!==d):[...selectedExpenseDays,d];renderDayMultiSelect();};
@@ -628,7 +638,7 @@ function renderDayMultiSelect(){
 }
 function renderDayFilterRow(){
   const el=document.getElementById("dayFilterRow");el.innerHTML="";
-  [{v:"all",l:"전체"},...[1,2,3,4].map(d=>({v:String(d),l:`${d}일차 ${dayDate(d)}`}))].forEach(o=>{
+  [{v:"all",l:"전체"},...[1,2,3,4,5].map(d=>({v:String(d),l:`${d}일차 ${dayDate(d)}`}))].forEach(o=>{
     const b=document.createElement("button");b.textContent=o.l;b.className=currentFilter===o.v?"active":"";
     b.onclick=()=>{currentFilter=o.v;renderDayFilterRow();renderExpenseList();};
     el.appendChild(b);
@@ -678,7 +688,7 @@ function renderExpenseList(){
 function renderEditDays(){
   const el=document.getElementById("ee-days");if(!el) return;
   el.innerHTML="";
-  [1,2,3,4].forEach(d=>{
+  [1,2,3,4,5].forEach(d=>{
     const b=document.createElement("button");b.type="button";b.textContent=dayShort(d);
     b.className=editExpenseDays.includes(d)?"active":"";
     b.onclick=()=>{editExpenseDays=editExpenseDays.includes(d)?editExpenseDays.filter(x=>x!==d):[...editExpenseDays,d];renderEditDays();};
@@ -735,11 +745,11 @@ function renderSummary(){
 }
 function renderDayTotals(){
   const el=document.getElementById("dayTotals"),note=document.getElementById("dayTotalsNote");
-  const sums={1:0,2:0,3:0,4:0};
+  const sums={1:0,2:0,3:0,4:0,5:0};
   state.expenses.forEach(e=>{const ds=(e.day||[]).filter(d=>sums[d]!==undefined);if(!ds.length)return;ds.forEach(d=>{sums[d]+=(Number(e.amount)||0)/ds.length;});});
   const max=Math.max(...Object.values(sums));
   if(!max){el.innerHTML='<div class="empty-state" style="padding:14px 0">지출을 추가하면 일차별 금액이 보여요</div>';note.textContent="";return;}
-  el.innerHTML=[1,2,3,4].map(d=>{
+  el.innerHTML=[1,2,3,4,5].map(d=>{
     const a=Math.round(sums[d]);const pct=Math.round(sums[d]/max*100);
     return `<div class="cat-row"><div class="cat-icon" style="font-size:12px;font-weight:700;width:auto;min-width:34px">${d}일차</div><div class="cat-info">
       <div class="cat-label-line"><span class="cat-name">${dayDateLabel(d)}</span><span class="cat-amount">${yen(a)} · ≈ ${won(a)}</span></div>
@@ -797,7 +807,7 @@ async function deleteExpense(id){
   await update(s=>{const it=s.expenses.find(e=>e.id===id);if(!it)return;s.expenses=s.expenses.filter(e=>e.id!==id);pushTrash(s,{kind:"expense",data:it});},renderExpenseAll);
 }
 function copyExpenseText(){
-  const L=[`🏯 오사카 여행 지출 내역 (${dayDate(1)}~${dayDate(4)})`,""];
+  const L=[`🏯 오사카 여행 지출 내역 (${dayDate(1)}~${dayDate(5)})`,""];
   [...state.expenses].sort((a,b)=>(a.id||0)-(b.id||0)).forEach(e=>{
     L.push(`- [${(e.day||[]).map(d=>d+"일차").join(",")}] ${e.memo||"(내용 없음)"} (${CATEGORY_LABEL[e.category]||"기타"}): ${yen(e.amount)} (≈${won(e.amount)}) · ${e.payer} 결제`);
   });
