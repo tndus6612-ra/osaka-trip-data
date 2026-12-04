@@ -393,7 +393,11 @@ async function initStorage(){
     console.error(e);
     setBanner("warnBanner","⚠️ 저장소에서 일정을 불러오지 못했어요. (비공개 저장소라면 토큰을 입력해야 보여요)");
   }
+  let tick=0;
   setInterval(async()=>{
+    tick++;
+    // 토큰이 없으면 GitHub 읽기 한도(시간당 60회)에 걸리기 쉬워서 약 2분 15초마다만 확인
+    if(!cfg.token&&tick%3!==0) return;
     if(document.hidden||saving||userIsTyping()||editingStopId!==null||editingExpenseId!==null||!repoOk()) return;
     const before=remoteSha;
     try{await pull();if(remoteSha!==before){renderAll();}}catch(e){}
