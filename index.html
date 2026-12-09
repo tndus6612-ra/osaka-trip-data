@@ -244,8 +244,8 @@ const DEFAULT_ITINERARY = {
   "1": [
     {id:101,time:"20:40",name:"✈️ 출발 (한국 → 오사카)",blurb:"출발 2~3시간 전 공항 도착 · Visit Japan Web QR 미리 저장"},
     {id:102,time:"22:25",name:"✈️ 간사이공항(KIX) 도착",blurb:"입국 심사·수하물 수령 약 50분~1시간 예상"},
-    {id:103,time:"23:20",name:"🚃 [확인필요] 공항 → 난바 이동",blurb:"난카이선 막차 시간 사전 확인 필수 · 놓치면 공항 리무진버스나 택시(요금 높음) · 목적지: 더피크 신사이바시"},
-    {id:104,time:"23:59",name:"🏨 체크인: 더피크 신사이바시 (늦은 체크인)",blurb:"자정 전후 도착 예상 · 숙소에 늦은 체크인 미리 연락해 두기"}
+    {id:103,time:"23:20",name:"🚃 [확인필요] 공항 → 난바 이동",blurb:"난카이선 막차 시간 사전 확인 필수 · 놓치면 공항 리무진버스나 택시(요금 높음) · 목적지: 더피크 신사이바시 (1 Chome-13-20 Shimanouchi, Chuo Ward, Osaka, 542-0082)"},
+    {id:104,time:"23:59",name:"🏨 체크인: 더피크 신사이바시 (늦은 체크인)",blurb:"주소: 1 Chome-13-20 Shimanouchi, Chuo Ward, Osaka, 542-0082 · 자정 전후 도착 예상 · 숙소에 늦은 체크인 미리 연락해 두기"}
   ],
   "2": [
     {id:201,time:"10:30~11:30",name:"☕ 늦은 아침: 난바 카페 (후보)",blurb:"[후보] 전날 늦게 잤으니 여유롭게 시작"},
@@ -275,7 +275,7 @@ const DEFAULT_ITINERARY = {
     {id:408,time:"21:00",name:"🏡 숙소: 더피크 신사이바시",blurb:"내일 새벽 출발 대비 짐 정리"}
   ],
   "5": [
-    {id:501,time:"06:30",name:"🚪 체크아웃: 더피크 신사이바시",blurb:"06:30 출발 · 난카이선 첫차 시간 전날 확인 · 난바 → 간사이공항"},
+    {id:501,time:"06:30",name:"🚪 체크아웃: 더피크 신사이바시",blurb:"06:30 출발 · 난카이선 첫차 시간과 숙소에서 가장 가까운 역을 전날 확인 · → 간사이공항"},
     {id:502,time:"07:15~08:00",name:"✈️ 간사이공항 도착 & 수하물·체크인",blurb:"난카이 라피트 약 40분 · 면세 쇼핑·기념품은 출국 심사 후에"},
     {id:503,time:"08:30~10:00",name:"🛍️ 출국 심사 & 면세점",blurb:"남은 엔화 사용, 간식·기념품 마지막 쇼핑"},
     {id:504,time:"10:50",name:"✈️ 오사카 출발",blurb:"탑승 시작 시간 확인"},
@@ -477,7 +477,12 @@ function cleanPlaceName(name){
   n=n.replace(/^(점심|저녁|아침|간식|픽업|체크인|체크아웃|숙소|호텔|쇼핑)\s*[:：]\s*/,"").trim();
   return n.replace(/\s+/g," ").trim()||name.trim();
 }
-function mapLinkFor(name){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("오사카 "+cleanPlaceName(name));}
+const LODGING={name:"더피크 신사이바시",address:"1 Chome-13-20 Shimanouchi, Chuo Ward, Osaka, 542-0082"};
+function mapLinkFor(name){
+  const place=cleanPlaceName(name);
+  const q=place.includes(LODGING.name)?LODGING.address:"오사카 "+place;
+  return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+}
 function startsWithEmoji(s){try{return /^\p{Extended_Pictographic}/u.test(s.trim());}catch(e){return true;}}
 const EMOJI_RULES=[[/오사카성|천수각|성곽|[가-힣]성 |[가-힣]성$/,"🏯"],[/공항|비행기|출국|귀국/,"✈️"],[/카페|커피/,"☕"],[/식당|맛집|점심|저녁|아침|라멘|이자카야|꼬치|오코노미야키|타코야키/,"🍽️"],[/빵|베이커리|디저트|케이크/,"🧁"],[/시장|쇼핑|기념품|상점가|드럭스토어/,"🛍️"],[/성|신사|사원|절/,"⛩️"],[/숙소|호텔|체크인|체크아웃/,"🏡"],[/전철|지하철|기차|이동|JR/,"🚃"],[/전망|야경|스카이/,"🌇"],[/미술관|박물관|전시/,"🖼️"],[/온천|스파/,"♨️"]];
 const LEAD_EMOJI=/^[\p{Extended_Pictographic}️‍]+\s*/u;
