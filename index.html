@@ -196,6 +196,63 @@ nav.tabs button{min-height:42px;font-size:15px}
 .memo{font-size:15px}
 .meta{font-size:12.5px}
 .amount{font-size:15.5px}
+
+/* ---- v3: 정보 카드·공유·수정자 ---- */
+:root{color-scheme:light}
+.info-card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.info-head{width:100%;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:none;background:none;font-family:inherit;font-size:14.5px;font-weight:800;color:var(--navy);cursor:pointer;min-height:46px}
+.info-body{border-top:1px solid var(--line);padding:2px 14px 12px}
+.info-row{display:flex;gap:8px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.info-row:last-of-type{border-bottom:none}
+.il{flex:0 0 88px;font-size:12.5px;font-weight:800;color:var(--ink-soft);line-height:1.5}
+.iv{flex:1;min-width:0;font-size:14.5px;word-break:keep-all;overflow-wrap:anywhere;line-height:1.5}
+.iv.empty{color:var(--ink-soft);font-style:italic;font-size:13px}
+.ibtn{border:none;background:var(--sand);color:var(--ink-soft);width:34px;height:34px;border-radius:8px;font-size:15px;cursor:pointer;flex-shrink:0;padding:0}
+.ibtn.del{color:var(--danger)}
+.info-edit{display:grid;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.share-row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.share-row button{flex:1 1 auto;border:1.5px solid var(--line);background:var(--card);color:var(--navy);padding:9px 10px;border-radius:999px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;min-height:40px}
+.by{margin:8px 0 0;font-size:11.5px;color:var(--ink-soft)}
+.who{color:var(--ink-soft);font-size:11.5px;font-weight:600}
+/* ---- 어두운 화면 ---- */
+:root[data-theme="dark"]{--sand:#12161C;--card:#1B212B;--ink:#E7EAF0;--ink-soft:#9AA4B2;--line:#2E3745;--red-soft:#4B2A27;--blurb:#B4BDCA;--navy:#2E3B5C;--navy-deep:#0C0F14;--danger:#F0796A;color-scheme:dark;}
+:root[data-theme="dark"] nav.tabs button.active{color:var(--ink)}
+:root[data-theme="dark"] .day-title,:root[data-theme="dark"] .card h3,:root[data-theme="dark"] .modal-box h3,:root[data-theme="dark"] .add-stop-card h4,:root[data-theme="dark"] .day-exp,:root[data-theme="dark"] .amount,:root[data-theme="dark"] .time,:root[data-theme="dark"] .map-link,:root[data-theme="dark"] .mini-btn,:root[data-theme="dark"] .rate-hint button,:root[data-theme="dark"] .trash-row button,:root[data-theme="dark"] .day-nav button,:root[data-theme="dark"] .todo-item,:root[data-theme="dark"] .info-head,:root[data-theme="dark"] .share-row button,:root[data-theme="dark"] .edit-toggle-row button:not(.on){color:var(--ink)}
+:root[data-theme="dark"] .edit-toggle-row button:not(.on){background:var(--card)}
+:root[data-theme="dark"] .modal-box{background:var(--card)}
+:root[data-theme="dark"] .trash{background:#232A36}
+:root[data-theme="dark"] .trash-row button,:root[data-theme="dark"] .todo-list,:root[data-theme="dark"] .todo-item,:root[data-theme="dark"] .day-nav button,:root[data-theme="dark"] .info-card,:root[data-theme="dark"] .share-row button{background:var(--card)}
+:root[data-theme="dark"] .banner.warn{background:#3A1F1F;color:#F2B8B8}
+:root[data-theme="dark"] .banner.info{background:#1D2B40;color:#A9C6EA}
+:root[data-theme="dark"] .time{background:#2A3446}
+:root[data-theme="dark"] .cat-badge{background:#2A3040}
+:root[data-theme="dark"] .day-note{color:#F2C4B6}
+:root[data-theme="dark"] .settle-msg{color:#F6C2BC}
+:root[data-theme="dark"] .b-undecided{color:#F7C98E;background:#4A3920}
+:root[data-theme="dark"] .b-cand{color:#9CC6EE;background:#1F3550}
+:root[data-theme="dark"] .b-resv{color:#D2B8F0;background:#3A2A55}
+:root[data-theme="dark"] .toast{background:#2E3B5C}
+:root[data-theme="dark"] .stop.s-now .content{box-shadow:0 0 0 2.5px var(--red),0 4px 14px rgba(217,69,59,.35)}
+@media (prefers-color-scheme: dark){
+:root:not([data-theme="light"]){--sand:#12161C;--card:#1B212B;--ink:#E7EAF0;--ink-soft:#9AA4B2;--line:#2E3745;--red-soft:#4B2A27;--blurb:#B4BDCA;--navy:#2E3B5C;--navy-deep:#0C0F14;--danger:#F0796A;color-scheme:dark;}
+:root:not([data-theme="light"]) nav.tabs button.active{color:var(--ink)}
+:root:not([data-theme="light"]) .day-title,:root:not([data-theme="light"]) .card h3,:root:not([data-theme="light"]) .modal-box h3,:root:not([data-theme="light"]) .add-stop-card h4,:root:not([data-theme="light"]) .day-exp,:root:not([data-theme="light"]) .amount,:root:not([data-theme="light"]) .time,:root:not([data-theme="light"]) .map-link,:root:not([data-theme="light"]) .mini-btn,:root:not([data-theme="light"]) .rate-hint button,:root:not([data-theme="light"]) .trash-row button,:root:not([data-theme="light"]) .day-nav button,:root:not([data-theme="light"]) .todo-item,:root:not([data-theme="light"]) .info-head,:root:not([data-theme="light"]) .share-row button,:root:not([data-theme="light"]) .edit-toggle-row button:not(.on){color:var(--ink)}
+:root:not([data-theme="light"]) .edit-toggle-row button:not(.on){background:var(--card)}
+:root:not([data-theme="light"]) .modal-box{background:var(--card)}
+:root:not([data-theme="light"]) .trash{background:#232A36}
+:root:not([data-theme="light"]) .trash-row button,:root:not([data-theme="light"]) .todo-list,:root:not([data-theme="light"]) .todo-item,:root:not([data-theme="light"]) .day-nav button,:root:not([data-theme="light"]) .info-card,:root:not([data-theme="light"]) .share-row button{background:var(--card)}
+:root:not([data-theme="light"]) .banner.warn{background:#3A1F1F;color:#F2B8B8}
+:root:not([data-theme="light"]) .banner.info{background:#1D2B40;color:#A9C6EA}
+:root:not([data-theme="light"]) .time{background:#2A3446}
+:root:not([data-theme="light"]) .cat-badge{background:#2A3040}
+:root:not([data-theme="light"]) .day-note{color:#F2C4B6}
+:root:not([data-theme="light"]) .settle-msg{color:#F6C2BC}
+:root:not([data-theme="light"]) .b-undecided{color:#F7C98E;background:#4A3920}
+:root:not([data-theme="light"]) .b-cand{color:#9CC6EE;background:#1F3550}
+:root:not([data-theme="light"]) .b-resv{color:#D2B8F0;background:#3A2A55}
+:root:not([data-theme="light"]) .toast{background:#2E3B5C}
+:root:not([data-theme="light"]) .stop.s-now .content{box-shadow:0 0 0 2.5px var(--red),0 4px 14px rgba(217,69,59,.35)}
+}
 </style>
 </head>
 <body>
@@ -216,10 +273,12 @@ nav.tabs button{min-height:42px;font-size:15px}
   <main>
     <section id="view-itinerary" class="view active">
       <div class="day-pills" id="dayPills"></div>
+      <div id="infoCard"></div>
       <div id="todoStrip"></div>
       <h2 class="day-title" id="dayTitle"></h2>
       <div class="day-note" id="dayNote"></div>
       <div class="day-exp" id="dayExp"></div>
+      <div class="share-row"><button onclick="copyDay()">📋 이 날 일정 복사</button><button onclick="copyAll()">📋 전체 복사</button><button onclick="openRoute()">🗺 이 날 경로 지도</button></div>
       <div class="edit-toggle-row">
         <div class="date-edit" id="dateEdit"><span>출발일</span><input type="date" id="startDateInput" onchange="changeStartDate(this.value)" /></div>
         <button id="editModeBtn" onclick="toggleEditMode()" style="margin-left:auto">✎ 일정 수정하기</button>
@@ -290,6 +349,8 @@ nav.tabs button{min-height:42px;font-size:15px}
     <p class="help">일정은 GitHub 저장소의 data.json 에 저장돼요. 보기만 할 때는 토큰이 필요 없고(공개 저장소), 수정하려면 토큰이 필요해요. 토큰은 이 기기 브라우저에만 저장되고 파일에는 들어가지 않아요.</p>
     <div class="form-row"><label>저장소 (아이디/저장소이름)</label><input type="text" id="setRepo" placeholder="예: myid/osaka-trip-data" autocapitalize="off" /></div>
     <div class="form-row"><label>토큰 (수정 권한)</label><input type="password" id="setToken" placeholder="github_pat_..." autocomplete="off" /></div>
+    <div class="form-row"><label>내 이름 (수정한 사람 표시용)</label><input type="text" id="setName" placeholder="예: 수연" maxlength="12" /></div>
+    <div class="form-row"><label>화면 모드</label><select id="setTheme"><option value="auto">자동 (폰 설정을 따라가요)</option><option value="light">밝게</option><option value="dark">어둡게</option></select></div>
     <div class="btn-row"><button class="save-btn" onclick="saveSettings()">저장</button><button class="cancel-btn" onclick="closeSettings()">닫기</button></div>
   </div>
 </div>
@@ -361,12 +422,28 @@ const WEEK=["일","월","화","수","목","금","토"];
 
 const DEFAULT_CHECKLIST_TEXT=["여권 유효기간 확인 (입국일 기준 6개월 이상 권장)","Visit Japan Web 등록 (입국 심사·세관 QR)","항공권·숙소 예약 내역 캡처해 두기","eSIM / 로밍 / 포켓와이파이 준비","엔화 환전 또는 해외결제 카드 준비","교통카드 준비 (ICOCA 또는 모바일 교통카드)","충전기·보조배터리·돼지코(일본 플러그)","우메다 스카이빌딩 등 예약 필요한 곳 예약","여행자 보험 가입","짐 무게·액체류 기내 반입 규정 확인","숙소(더피크 신사이바시)에 늦은 체크인 연락 (원래 16:00 → 우리는 24:00 도착)","12/21 밤 간사이공항→난바 막차 시간·대체 교통(택시/리무진) 확인","12/25 새벽 출발 대비: 전날 밤 짐 정리, 첫차 시간 확인"];
 function defaultChecklist(){return DEFAULT_CHECKLIST_TEXT.map((t,i)=>({id:9000+i,text:t,done:false}));}
+function defaultInfo(){
+  return [
+    {id:8001,label:"출국편",value:"12/21(월) 20:40 출발 → 22:25 간사이공항(KIX) 도착"},
+    {id:8002,label:"귀국편",value:"12/25(금) 10:50 간사이공항 출발 → 13:05 도착 예정"},
+    {id:8003,label:"항공편 번호",value:""},
+    {id:8004,label:"숙소",value:"더피크 신사이바시"},
+    {id:8005,label:"숙소 주소",value:"1 Chome-13-20 Shimanouchi, Chuo Ward, Osaka, 542-0082"},
+    {id:8006,label:"숙소 주소 (일본어)",value:""},
+    {id:8007,label:"체크인",value:"12/21 24:00쯤 도착 (원래 체크인 16:00) · 늦은 체크인 사전 연락 필수"},
+    {id:8008,label:"숙소 예약번호",value:""},
+    {id:8009,label:"숙소 연락처",value:""},
+    {id:8010,label:"일본 긴급전화",value:"경찰 110 · 화재·구급 119"},
+    {id:8011,label:"영사콜센터 (24시간)",value:"+82-2-3210-0404"}
+  ];
+}
 function defaultState(){
   return {
     startDate:"2026-12-21",
     rate:900,
     checklist:defaultChecklist(),
     trash:[],
+    info:defaultInfo(),
     travelers:["나","친구"],
     expenses:[],
     itinerary:JSON.parse(JSON.stringify(DEFAULT_ITINERARY))
@@ -380,9 +457,16 @@ let currentDay=1,currentFilter="all",editMode=false,editingStopId=null,selectedE
 const GH_REPO_DEFAULT="tndus6612-ra/osaka-trip-data";
 const GH_PATH="data.json";
 const LS_KEY="osaka-trip-settings-v1";
-let cfg={repo:GH_REPO_DEFAULT,token:""};
-try{const o=JSON.parse(localStorage.getItem(LS_KEY)||"{}");if(o.repo)cfg.repo=o.repo;if(o.token)cfg.token=o.token;}catch(e){}
-function saveCfg(){try{localStorage.setItem(LS_KEY,JSON.stringify({repo:cfg.repo,token:cfg.token}));}catch(e){}}
+let cfg={repo:GH_REPO_DEFAULT,token:"",name:"",theme:"auto"};
+try{const o=JSON.parse(localStorage.getItem(LS_KEY)||"{}");if(o.repo)cfg.repo=o.repo;if(o.token)cfg.token=o.token;if(o.name)cfg.name=o.name;if(o.theme)cfg.theme=o.theme;}catch(e){}
+function saveCfg(){try{localStorage.setItem(LS_KEY,JSON.stringify({repo:cfg.repo,token:cfg.token,name:cfg.name,theme:cfg.theme}));}catch(e){}}
+function applyTheme(){
+  const r=document.documentElement;
+  if(cfg.theme==="dark"||cfg.theme==="light") r.setAttribute("data-theme",cfg.theme); else r.removeAttribute("data-theme");
+}
+applyTheme();
+function stamp(o){o.by=cfg.name||"";o.at=Date.now();return o;}
+let nameHinted=false;
 function repoOk(){return /^[\w.-]+\/[\w.-]+$/.test(cfg.repo)&&cfg.repo!=="OWNER/REPO";}
 function canWrite(){return repoOk()&&!!cfg.token;}
 function apiUrl(){return `https://api.github.com/repos/${cfg.repo}/contents/${GH_PATH}`;}
@@ -399,6 +483,7 @@ function applyRemote(raw){
     if(p&&Array.isArray(p.travelers)&&p.itinerary){
       if(!Array.isArray(p.checklist)) p.checklist=defaultChecklist();
       if(!Array.isArray(p.trash)) p.trash=[];
+      if(!Array.isArray(p.info)) p.info=defaultInfo();
       p.expenses=(p.expenses||[]).map(e=>({...e,day:Array.isArray(e.day)?e.day.map(Number):[Number(e.day)]}));
       state=p;return true;
     }
@@ -436,7 +521,11 @@ async function update(fn,after){
     for(let i=0;i<4;i++){
       let r;
       try{r=await push();}catch(e){r="error";}
-      if(r==="ok"){setBanner("warnBanner","");renderTrash();return true;}
+      if(r==="ok"){
+        setBanner("warnBanner","");renderTrash();
+        if(!cfg.name&&!nameHinted){nameHinted=true;setTimeout(()=>showToast("⚙️에서 내 이름을 적으면 누가 수정했는지 표시돼요"),2400);}
+        return true;
+      }
       if(r==="conflict"){try{await pull();}catch(e){break;}fn(state);if(after)after();continue;}
       if(r==="auth") setBanner("warnBanner","⚠️ 토큰이 올바르지 않거나 이 저장소에 쓸 권한이 없어요. 우측 상단 ⚙️에서 다시 확인해주세요.");
       else if(r==="notfound") setBanner("warnBanner","⚠️ 저장소를 찾을 수 없어요. 저장소 이름과 토큰의 접근 권한을 확인해주세요.");
@@ -480,12 +569,17 @@ async function initStorage(){
 function openSettings(){
   document.getElementById("setRepo").value=repoOk()?cfg.repo:"";
   document.getElementById("setToken").value=cfg.token;
+  document.getElementById("setName").value=cfg.name||"";
+  document.getElementById("setTheme").value=cfg.theme||"auto";
   document.getElementById("settingsModal").style.display="flex";
 }
 function closeSettings(){document.getElementById("settingsModal").style.display="none";}
 async function saveSettings(){
   cfg.repo=document.getElementById("setRepo").value.trim().replace(/^https?:\/\/github\.com\//,"").replace(/\/$/,"");
   cfg.token=document.getElementById("setToken").value.trim();
+  cfg.name=document.getElementById("setName").value.trim().slice(0,12);
+  cfg.theme=document.getElementById("setTheme").value;
+  applyTheme();
   saveCfg();closeSettings();setBanner("warnBanner","");setBanner("infoBanner","");
   renderStatus();
   try{const r=await pull();if(r==="missing")setBanner("infoBanner","아직 저장된 일정이 없어요. 첫 수정을 하면 자동으로 만들어져요.");renderAll();showToast("설정이 저장됐어요");}
@@ -515,6 +609,49 @@ function switchTab(t){
   }
   if(t==="itinerary") renderDayExpense();
   window.scrollTo({top:0});
+}
+let infoOpen=false,infoEditingId=null;
+function toggleInfo(){infoOpen=!infoOpen;infoEditingId=null;renderInfoCard();}
+function renderInfoCard(){
+  const el=document.getElementById("infoCard");if(!el) return;
+  const items=state.info||[];
+  let html=`<div class="info-card"><button class="info-head" onclick="toggleInfo()"><span>📌 중요 정보 · 항공 / 숙소 / 긴급연락</span><span>${infoOpen?"▲":"▼"}</span></button>`;
+  if(infoOpen){
+    html+=`<div class="info-body">`+items.map(it=>{
+      if(infoEditingId===it.id){
+        return `<div class="info-edit"><input type="text" id="info-l-${it.id}" value="${esc(it.label)}" placeholder="항목 이름" /><input type="text" id="info-v-${it.id}" value="${esc(it.value)}" placeholder="내용" />
+          <div class="btn-row"><button class="save-btn" onclick="saveInfoEdit(${Number(it.id)})">저장</button><button class="cancel-btn" onclick="cancelInfoEdit()">취소</button></div></div>`;
+      }
+      const empty=!String(it.value||"").trim();
+      return `<div class="info-row"><div class="il">${esc(it.label)}</div><div class="iv${empty?" empty":""}">${empty?"비어 있어요 (✎로 입력)":esc(it.value)}</div>
+        ${empty?"":`<button class="ibtn" onclick="copyInfo(${Number(it.id)})" title="복사">📋</button>`}
+        <button class="ibtn" onclick="startInfoEdit(${Number(it.id)})" title="수정">✎</button>
+        ${editMode?`<button class="ibtn del" onclick="deleteInfo(${Number(it.id)})" title="삭제">✕</button>`:""}</div>`;
+    }).join("");
+    if(editMode) html+=`<div class="info-edit" style="border-bottom:none"><input type="text" id="newInfoLabel" placeholder="새 항목 이름 (예: 호텔 와이파이)" /><input type="text" id="newInfoValue" placeholder="내용" /><button class="btn-primary" onclick="addInfo()">항목 추가</button></div>`;
+    html+=`</div>`;
+  }
+  el.innerHTML=html+`</div>`;
+}
+function copyInfo(id){const it=(state.info||[]).find(x=>x.id===id);if(it) copyText(String(it.value),`${it.label} 복사했어요 📋`);}
+function startInfoEdit(id){infoEditingId=id;renderInfoCard();}
+function cancelInfoEdit(){infoEditingId=null;renderInfoCard();}
+async function saveInfoEdit(id){
+  const label=document.getElementById("info-l-"+id).value.trim();
+  const value=document.getElementById("info-v-"+id).value.trim();
+  if(!label){showToast("항목 이름을 입력해주세요");return;}
+  const ok=await update(s=>{const it=(s.info||[]).find(x=>x.id===id);if(it){it.label=label;it.value=value;}},()=>{infoEditingId=null;renderInfoCard();});
+  if(ok) showToast("저장했어요");
+}
+async function addInfo(){
+  const label=document.getElementById("newInfoLabel").value.trim();
+  const value=document.getElementById("newInfoValue").value.trim();
+  if(!label){showToast("항목 이름을 입력해주세요");return;}
+  const nid=Date.now();
+  await update(s=>{if(!s.info)s.info=[];if(s.info.some(x=>x.id===nid))return;s.info.push({id:nid,label,value});},renderInfoCard);
+}
+async function deleteInfo(id){
+  await update(s=>{s.info=(s.info||[]).filter(x=>x.id!==id);},renderInfoCard);
 }
 let lastSyncAtDummy=null;
 function renderSync(){
@@ -645,14 +782,37 @@ function cleanPlaceName(name){
   let n=name.trim();
   n=n.replace(/^[\p{Extended_Pictographic}️‍]+\s*/u,"").trim();
   n=n.replace(/\[[^\]]*\]/g,"").replace(/\([^)]*\)/g,"").trim();
-  n=n.replace(/^(점심|저녁|아침|간식|픽업|체크인|체크아웃|숙소|호텔|쇼핑)\s*[:：]\s*/,"").trim();
+  n=n.replace(/^((늦은|이른|간단한)\s*)?(점심|저녁|아침|간식|픽업|체크인|체크아웃|숙소|호텔|쇼핑)\s*[:：]\s*/,"").trim();
   return n.replace(/\s+/g," ").trim()||name.trim();
 }
 const LODGING={name:"더피크 신사이바시",address:"1 Chome-13-20 Shimanouchi, Chuo Ward, Osaka, 542-0082"};
-function mapLinkFor(name){
-  const place=cleanPlaceName(name);
-  const q=place.includes(LODGING.name)?LODGING.address:"오사카 "+place;
-  return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+function cityPrefix(d){return Number(d)===4?"교토 ":"오사카 ";}
+function firstPlace(name){return cleanPlaceName(name).split(/\s+&\s+|\s*\/\s*/)[0].trim();}
+function placeQuery(name,d){const p=firstPlace(name);return p.includes(LODGING.name)?LODGING.address:cityPrefix(d)+p;}
+function mapLinkFor(name,d){
+  return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(placeQuery(name,d));
+}
+/* ---- 이 날 경로를 지도에 한 번에 ---- */
+function routeInfo(d){
+  const qs=[];
+  const push=q=>{if(q&&qs[qs.length-1]!==q) qs.push(q);};
+  if(d>=2&&d<=4) push(LODGING.address);
+  (state.itinerary[String(d)]||[]).forEach(s=>{
+    if(stopType(s)==="move"||isUndecided(s)||/출국|입국|수하물/.test(s.name)) return;
+    push(placeQuery(s.name,d));
+  });
+  if(qs.length<2) return null;
+  const pts=qs.slice(0,10);
+  let url="https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(pts[0])+"&destination="+encodeURIComponent(pts[pts.length-1]);
+  const wp=pts.slice(1,-1);
+  if(wp.length) url+="&waypoints="+encodeURIComponent(wp.join("|"));
+  return {url,count:qs.length,truncated:qs.length>10};
+}
+function openRoute(){
+  const r=routeInfo(currentDay);
+  if(!r){showToast("지도에 표시할 장소가 2곳 이상 필요해요");return;}
+  window.open(r.url,"_blank","noopener");
+  if(r.truncated) showToast("장소가 많아 앞의 10곳만 지도에 보여줘요");
 }
 function startsWithEmoji(s){try{return /^\p{Extended_Pictographic}/u.test(s.trim());}catch(e){return true;}}
 const EMOJI_RULES=[[/오사카성|천수각|성곽|[가-힣]성 |[가-힣]성$/,"🏯"],[/공항|비행기|출국|귀국/,"✈️"],[/카페|커피/,"☕"],[/식당|맛집|점심|저녁|아침|라멘|이자카야|꼬치|오코노미야키|타코야키/,"🍽️"],[/빵|베이커리|디저트|케이크/,"🧁"],[/시장|쇼핑|기념품|상점가|드럭스토어/,"🛍️"],[/성|신사|사원|절/,"⛩️"],[/숙소|호텔|체크인|체크아웃/,"🏡"],[/전철|지하철|기차|이동|JR/,"🚃"],[/전망|야경|스카이/,"🌇"],[/미술관|박물관|전시/,"🖼️"],[/온천|스파/,"♨️"]];
@@ -707,6 +867,7 @@ function renderTimeline(){
         <div class="form-row"><label>시간</label><input type="text" id="edit-time-${s.id}" value="${esc(s.time)}" /></div>
         <div class="form-row"><label>장소 / 일정명</label><input type="text" id="edit-name-${s.id}" value="${esc(s.name)}" /></div>
         <div class="form-row"><label>메모</label><input type="text" id="edit-blurb-${s.id}" value="${esc(s.blurb||"")}" /></div>
+        <div class="form-row"><label>날짜 (다른 날로 옮길 수 있어요)</label><select id="edit-day-${s.id}">${[1,2,3,4,5].map(d=>`<option value="${d}"${String(d)===String(currentDay)?" selected":""}>${d}일차 ${dayDateLabel(d)}</option>`).join("")}</select></div>
         <div class="btn-row"><button class="save-btn" onclick="saveStopEdit(${Number(s.id)})">저장</button><button class="cancel-btn" onclick="cancelStopEdit()">취소</button></div>
       </div></div>`;
     }else{
@@ -723,7 +884,8 @@ function renderTimeline(){
         ${isUndecided(s)?'<span class="badge b-undecided">🔸 아직 정해야 함</span>':""}
         ${isCandidate(s)?'<span class="badge b-cand">🔹 후보 (변경 가능)</span>':""}
         ${isResv(s)?'<span class="badge b-resv">🔖 예약 필요</span>':""}
-        <a class="map-link" href="${mapLinkFor(s.name)}" target="_blank" rel="noopener">📍 지도에서 보기</a>
+        ${s.by?`<p class="by">✏️ ${esc(s.by)} · ${fmtAt(s.at)}</p>`:""}
+        <a class="map-link" href="${mapLinkFor(s.name,currentDay)}" target="_blank" rel="noopener">📍 지도에서 보기</a>
       </div>`;
     }
     el.appendChild(stop);
@@ -732,6 +894,7 @@ function renderTimeline(){
   const nav=document.getElementById("dayNav");
   if(nav) nav.innerHTML=`<button ${currentDay<=1?"disabled":""} onclick="setDay(${currentDay-1},true)">← ${currentDay-1}일차</button><button ${currentDay>=5?"disabled":""} onclick="setDay(${currentDay+1},true)">${currentDay+1}일차 →</button>`;
   renderTodoStrip();
+  renderInfoCard();
 }
 function renderAddStopForm(){
   const w=document.getElementById("addStopWrap");
@@ -756,8 +919,15 @@ async function saveStopEdit(id){
   const blurb=document.getElementById("edit-blurb-"+id).value.trim();
   if(!name){showToast("일정명을 입력해주세요");return;}
   const day=String(currentDay);
-  const ok=await update(s=>{const list=s.itinerary[day]||[];const i=list.findIndex(x=>x.id===id);if(i!==-1)list[i]={...list[i],time:time||list[i].time,name:refreshEmoji(name,list[i].name),blurb};sortDay(s,day);},()=>{editingStopId=null;renderTimeline();});
-  if(ok) showToast("일정이 수정됐어요");
+  const newDay=document.getElementById("edit-day-"+id).value;
+  const ok=await update(s=>{
+    const list=s.itinerary[day]||[];const i=list.findIndex(x=>x.id===id);if(i===-1) return;
+    const it=stamp({...list[i],time:time||list[i].time,name:refreshEmoji(name,list[i].name),blurb});
+    if(newDay!==day){list.splice(i,1);(s.itinerary[newDay]||(s.itinerary[newDay]=[])).push(it);sortDay(s,newDay);}
+    else{list[i]=it;}
+    sortDay(s,day);
+  },()=>{editingStopId=null;renderTimeline();});
+  if(ok) showToast(newDay!==day?`${newDay}일차로 옮겼어요`:"일정이 수정됐어요");
 }
 async function moveStop(id,dir){
   const day=String(currentDay);
@@ -765,7 +935,7 @@ async function moveStop(id,dir){
 }
 /* ============ 삭제 복구 ============ */
 function pushTrash(s,item){
-  s.trash=[{tid:Date.now()+Math.floor(Math.random()*1000),at:Date.now(),...item},...(s.trash||[])].slice(0,20);
+  s.trash=[{tid:Date.now()+Math.floor(Math.random()*1000),at:Date.now(),by:cfg.name||"",...item},...(s.trash||[])].slice(0,20);
 }
 function trashLabel(t){
   const d=t.data||{};
@@ -779,7 +949,7 @@ function renderTrash(){
     const el=document.getElementById(id);if(!el) return;
     const items=(state.trash||[]).filter(t=>t.kind===kind).slice(0,5);
     if(!items.length){el.innerHTML="";return;}
-    el.innerHTML=`<div class="trash"><h5>🗑 ${title} (최근 5개)</h5>`+items.map(t=>`<div class="trash-row"><span class="tl">${esc(trashLabel(t))}</span><span class="tt">${fmtAt(t.at)}</span><button onclick="restoreTrash(${Number(t.tid)})">복구</button></div>`).join("")+`</div>`;
+    el.innerHTML=`<div class="trash"><h5>🗑 ${title} (최근 5개)</h5>`+items.map(t=>`<div class="trash-row"><span class="tl">${esc(trashLabel(t))}</span><span class="tt">${t.by?esc(t.by)+" · ":""}${fmtAt(t.at)}</span><button onclick="restoreTrash(${Number(t.tid)})">복구</button></div>`).join("")+`</div>`;
   });
 }
 async function restoreTrash(tid){
@@ -807,7 +977,7 @@ async function addStop(){
   const blurb=document.getElementById("newStopBlurb").value.trim();
   if(!name){showToast("일정명을 입력해주세요");return;}
   const k=String(currentDay),nid=Date.now();
-  const ok=await update(s=>{if(!s.itinerary[k])s.itinerary[k]=[];if(s.itinerary[k].some(x=>x.id===nid))return;s.itinerary[k].push({id:nid,time:time||"--:--",name,blurb});sortDay(s,k);},renderTimeline);
+  const ok=await update(s=>{if(!s.itinerary[k])s.itinerary[k]=[];if(s.itinerary[k].some(x=>x.id===nid))return;s.itinerary[k].push(stamp({id:nid,time:time||"--:--",name,blurb}));sortDay(s,k);},renderTimeline);
   if(ok) showToast("일정이 추가됐어요");
 }
 
@@ -878,7 +1048,7 @@ function renderExpenseList(){
     return `<div class="expense-item">
     <div class="cat-badge">${CATEGORY_ICON[e.category]||"💬"}</div>
     <div class="info"><div class="memo">${esc(e.memo||"(내용 없음)")}</div>
-    <div class="meta">${(e.day||[]).map(d=>d+"일차").join(",")} · ${CATEGORY_LABEL[e.category]||"기타"} · ${esc(e.payer)} 결제</div></div>
+    <div class="meta">${(e.day||[]).map(d=>d+"일차").join(",")} · ${CATEGORY_LABEL[e.category]||"기타"} · ${esc(e.payer)} 결제${e.by?` · ✏️ ${esc(e.by)}`:""}</div></div>
     <div class="amount">${yen(e.amount)}<small>≈ ${won(e.amount)}</small></div>
     <button class="edit-ex" onclick="startExpenseEdit(${Number(e.id)})" title="수정">✎</button>
     <button class="del" onclick="deleteExpense(${Number(e.id)})" title="삭제">✕</button></div>`;
@@ -909,7 +1079,7 @@ async function saveExpenseEdit(id){
   const day=[...editExpenseDays].sort((a,b)=>a-b);
   if(!amount||amount<=0){showToast("금액을 입력해주세요");return;}
   if(!day.length){showToast("날짜를 하나 이상 선택해주세요");return;}
-  const ok=await update(s=>{const e=s.expenses.find(x=>x.id===id);if(e)Object.assign(e,{memo,amount,payer,day,category});},()=>{editingExpenseId=null;renderExpenseAll();});
+  const ok=await update(s=>{const e=s.expenses.find(x=>x.id===id);if(e){Object.assign(e,{memo,amount,payer,day,category});stamp(e);}},()=>{editingExpenseId=null;renderExpenseAll();});
   if(ok) showToast("지출이 수정됐어요");
 }
 function computeTotals(){
@@ -1001,7 +1171,7 @@ async function addExpense(){
   if(!amount||amount<=0){showToast("금액을 입력해주세요");return;}
   if(!day.length){showToast("날짜를 하나 이상 선택해주세요");return;}
   const nid=Date.now();
-  const ok=await update(s=>{if(s.expenses.some(x=>x.id===nid))return;s.expenses.push({id:nid,memo,amount,payer,day,category});},()=>{renderExpenseList();renderSummary();renderCategoryChart();});
+  const ok=await update(s=>{if(s.expenses.some(x=>x.id===nid))return;s.expenses.push(stamp({id:nid,memo,amount,payer,day,category}));},()=>{renderExpenseList();renderSummary();renderCategoryChart();});
   if(ok){document.getElementById("inpMemo").value="";document.getElementById("inpAmount").value="";setPrefs({payer,category});renderDayExpense();showToast("지출이 추가됐어요");}
 }
 async function deleteExpense(id){
@@ -1020,6 +1190,25 @@ function copyExpenseText(){
   const ok=()=>showToast("지출 내역이 복사됐어요 📋");
   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok).catch(()=>fallbackCopy(text,ok));
   else fallbackCopy(text,ok);
+}
+function copyText(text,okMsg){
+  const ok=()=>showToast(okMsg||"복사했어요 📋");
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok).catch(()=>fallbackCopy(text,ok));
+  else fallbackCopy(text,ok);
+}
+function dayText(d){
+  const L=[`[${d}일차 ${dayDateLabel(d)}] ${DAY_TITLES[d]||""}`.trim()];
+  (state.itinerary[String(d)]||[]).forEach(s=>{
+    L.push(`${s.time}  ${s.name}`);
+    if(s.blurb) L.push(`      ${s.blurb}`);
+  });
+  return L.join("\n");
+}
+function copyDay(){copyText(dayText(currentDay),`${currentDay}일차 일정을 복사했어요 📋`);}
+function copyAll(){
+  const L=[`🏯 오사카 4박 5일 (${dayDate(1)}~${dayDate(5)})`,`🏨 숙소: ${LODGING.name}`,`📍 ${LODGING.address}`,""];
+  [1,2,3,4,5].forEach(d=>{L.push(dayText(d),"");});
+  copyText(L.join("\n").trim(),"전체 일정을 복사했어요 📋");
 }
 function fallbackCopy(text,ok){
   const ta=document.createElement("textarea");ta.value=text;ta.style.cssText="position:fixed;opacity:0";
@@ -1042,21 +1231,21 @@ function renderCheck(){
   if(!list.length){el.innerHTML='<div class="empty-state" style="padding:16px 0">할 일을 추가해보세요 ✅</div>';return;}
   el.innerHTML=list.map(c=>`<div class="check-item ${c.done?"done":""}">
     <button class="check-box" onclick="toggleCheck(${Number(c.id)})">${c.done?"✓":""}</button>
-    <span class="ct">${esc(c.text)}</span>
+    <span class="ct">${esc(c.text)}${c.done&&c.by?`<small class="who"> · ${esc(c.by)}</small>`:""}</span>
     <button class="cdel" onclick="deleteCheck(${Number(c.id)})" title="삭제">✕</button></div>`).join("");
   renderTrash();
 }
 async function toggleCheck(id){
   const c=(state.checklist||[]).find(x=>x.id===id);if(!c) return;
   const target=!c.done;
-  await update(s=>{const x=s.checklist.find(y=>y.id===id);if(x)x.done=target;},renderCheck);
+  await update(s=>{const x=s.checklist.find(y=>y.id===id);if(x){x.done=target;stamp(x);}},renderCheck);
 }
 async function addCheck(){
   const inp=document.getElementById("newCheckText");
   const text=inp.value.trim();
   if(!text){showToast("할 일을 입력해주세요");return;}
   const nid=Date.now();
-  const ok=await update(s=>{if(s.checklist.some(x=>x.id===nid))return;s.checklist.push({id:nid,text,done:false});},renderCheck);
+  const ok=await update(s=>{if(s.checklist.some(x=>x.id===nid))return;s.checklist.push(stamp({id:nid,text,done:false}));},renderCheck);
   if(ok) inp.value="";
 }
 async function deleteCheck(id){
