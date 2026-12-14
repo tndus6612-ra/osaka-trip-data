@@ -692,17 +692,26 @@ const TYPE_RULES=[
  ["move",/공항|이동|전철|지하철|기차|열차|신칸센|버스|택시|라피트|난카이|JR|환승|비행기|출국|귀국|✈|🚃|🚆|🚄|🚌|🚕|🚗|🚢/],
  ["stay",/숙소|호텔|체크인|체크아웃|게스트하우스|에어비앤비|리조트|🏨|🏡|🛏|🚪/],
  ["meal",/식사|식당|맛집|점심|저녁|아침|브런치|야식|간식|먹거리|카페|커피|라멘|라면|우동|소바|초밥|스시|이자카야|꼬치|야키니쿠|오코노미야키|타코야키|덮밥|돈카츠|카츠|카레|샤브|스키야키|규카츠|디저트|빵|베이커리|케이크|술집|맥주|와인|바\s|맛있|🍽|🍜|🍱|🥩|🍡|☕|🧁|🍣|🍺|🍷|🍕|🍔|🍣|🥐|🍦|🍰|🍙|🍢|🥟|🍛|🍲|🍤|🍩|🍫|🍵|🥂|🍶/],
- ["shop",/쇼핑|시장|상점|기념품|면세|드럭스토어|백화점|아울렛|마트|돈키호테|편의점|쇼핑몰|거리 구경|🛍|🛒|🎁/]
+ ["shop",/쇼핑|시장|상점|기념품|면세|드럭스토어|백화점|아울렛|마트|돈키호테|편의점|쇼핑몰|거리 구경|파크스|다카시마야|빅카메라|유니클로|쇼핑센터|스트리트|🛍|🛒|🎁/]
 ];
 function typeOfText(t){
   for(const [k,re] of TYPE_RULES) if(re.test(t)) return k;
   return "sight";
 }
-function stopType(s){return typeOfText(s.name||"");}
+// 이름으로 못 정하면(관광) 메모에서 단서를 찾아봄 (메모는 쇼핑/식사/이동/숙소 단어만 인정)
+function stopType(s){
+  const k=typeOfText(s.name||"");
+  if(k!=="sight") return k;
+  const b=s.blurb||"";
+  if(/쇼핑|기념품|선물/.test(b)) return "shop";
+  if(/먹기|식사|맛집|점심|저녁/.test(b)) return "meal";
+  return "sight";
+}
 function previewType(id){
   const inp=document.getElementById("edit-name-"+id);if(!inp) return;
   const t=withAutoEmoji(inp.value.trim()||" ");
-  const k=typeOfText(t);
+  const bl=document.getElementById("edit-blurb-"+id);
+  const k=stopType({name:t,blurb:bl?bl.value:""});
   const st=inp.closest(".stop");
   if(st){st.className=st.className.replace(/\bt-\w+/,"t-"+k);}
   const chip=document.getElementById("edit-type-"+id);if(chip) chip.textContent=TYPE_LABEL[k]+" (자동)";
@@ -877,7 +886,7 @@ function renderTimeline(){
       <div class="content"><div>
         <div class="form-row"><label>시간</label><input type="text" id="edit-time-${s.id}" value="${esc(s.time)}" /></div>
         <div class="form-row"><label>장소 / 일정명 <span class="tchip" id="edit-type-${s.id}">${TYPE_LABEL[type]} (자동)</span></label><input type="text" id="edit-name-${s.id}" value="${esc(s.name)}" oninput="previewType(${Number(s.id)})" /></div>
-        <div class="form-row"><label>메모</label><input type="text" id="edit-blurb-${s.id}" value="${esc(s.blurb||"")}" /></div>
+        <div class="form-row"><label>메모</label><input type="text" id="edit-blurb-${s.id}" value="${esc(s.blurb||"")}" oninput="previewType(${Number(s.id)})" /></div>
         <div class="form-row"><label>날짜 (다른 날로 옮길 수 있어요)</label><select id="edit-day-${s.id}">${[1,2,3,4,5].map(d=>`<option value="${d}"${String(d)===String(currentDay)?" selected":""}>${d}일차 ${dayDateLabel(d)}</option>`).join("")}</select></div>
         <div class="btn-row"><button class="save-btn" onclick="saveStopEdit(${Number(s.id)})">저장</button><button class="cancel-btn" onclick="cancelStopEdit()">취소</button></div>
       </div></div>`;
