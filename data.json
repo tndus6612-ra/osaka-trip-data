@@ -10,7 +10,9 @@
   {
    "id": 9001,
    "text": "Visit Japan Web 등록 (입국 심사·세관 QR)",
-   "done": false
+   "done": true,
+   "by": "",
+   "at": 1797234444560
   },
   {
    "id": 9002,
