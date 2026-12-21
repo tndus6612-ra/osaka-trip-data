@@ -485,6 +485,7 @@ function applyRemote(raw){
       if(!Array.isArray(p.trash)) p.trash=[];
       if(!Array.isArray(p.info)) p.info=defaultInfo();
       p.expenses=(p.expenses||[]).map(e=>({...e,day:Array.isArray(e.day)?e.day.map(Number):[Number(e.day)]}));
+      Object.keys(p.itinerary).forEach(k=>{if(Array.isArray(p.itinerary[k]))sortDay(p,k);});
       state=p;return true;
     }
   }catch(e){}
