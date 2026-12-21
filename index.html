@@ -360,16 +360,16 @@ nav.tabs button{min-height:42px;font-size:15px}
 /* ============ 기본 데이터 (공유 저장소가 비어 있을 때 사용) ============ */
 const DAY_TITLES = {
   1: "저녁 비행기로 오사카 입성",
-  2: "난바 · 도톤보리 먹방",
-  3: "오사카성 & 우메다 야경",
-  4: "교토 당일치기",
-  5: "새벽 출발 & 귀국",
+  2: "구로몬 시장 & 오사카성",
+  3: "호젠지 · 난바 · 도톤보리 크루즈",
+  4: "와카야마 당일치기",
+  5: "아침 출발 & 귀국",
 };
 const DAY_NOTES = {
   1: "※ 1일차는 20:40 출발 → 22:25 도착이에요. 입국 후 열차 막차가 빠듯할 수 있으니 시간을 꼭 확인하고, 숙소에 늦은 체크인을 미리 알려두세요.",
-  3: "※ 겨울에는 해가 일찍 져서(약 17시) 전망대는 해질녘 시간대로 잡았어요.",
-  4: "※ 교토 당일치기예요. 오사카↔교토 왕복 약 1시간씩 걸리고, 겨울에는 사찰 입장 마감이 이른 편(보통 16~17시)이니 오전부터 움직이세요.",
-  5: "※ 5일차는 10:50 출발이라 새벽에 숙소를 나서야 해요. 난카이선 첫차 시간을 전날 확인하고, 짐은 전날 밤에 미리 싸두세요. 도착 예정은 13:05예요.",
+  3: "※ 겨울에는 해가 일찍 져서(약 17시) 도톤보리 리버크루즈는 해질 무렵 야경 시간대로 잡았어요.",
+  4: "※ 와카야마 당일치기예요. 난카이선으로 오사카↔와카야마 편도 약 1시간이고, 겨울에는 해가 일찍 지니(약 17시) 오전부터 움직이세요. 12/24 크리스마스이브라 저녁은 예약을 추천해요.",
+  5: "※ 5일차는 10:50 출발이라 아침 일찍 숙소를 나서야 해요. 예약한 택시 시간을 전날 다시 확인하고, 짐은 전날 밤에 미리 싸두세요. 도착 예정은 13:05예요.",
 };
 /* ============ DEFAULT ITINERARY DATA (used only if nothing saved yet) ============ */
 const DEFAULT_ITINERARY = {
@@ -806,7 +806,7 @@ function cleanPlaceName(name){
   return n.replace(/\s+/g," ").trim()||name.trim();
 }
 const LODGING={name:"더피크 신사이바시",address:"1 Chome-13-20 Shimanouchi, Chuo Ward, Osaka, 542-0082"};
-function cityPrefix(d){return Number(d)===4?"교토 ":"오사카 ";}
+function cityPrefix(d){return Number(d)===4?"와카야마 ":"오사카 ";}
 function firstPlace(name){return cleanPlaceName(name).split(/\s+&\s+|\s*\/\s*/)[0].trim();}
 function placeQuery(name,d){const p=firstPlace(name);return p.includes(LODGING.name)?LODGING.address:cityPrefix(d)+p;}
 function mapLinkFor(name,d){
